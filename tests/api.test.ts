@@ -124,7 +124,6 @@ test('seed incorpora Alpamanta y Pulenta con vinos y horarios contrastados', asy
   assert.equal(alpamanta.vinos.length, 13);
   assert.equal(alpamanta.experiencias.length, 5);
   assert.ok(alpamanta.vinos.some((vino) => vino.nombre === 'Alpamanta Cabernet Sauvignon / Cabernet Franc'));
-  assert.ok(alpamanta.vinos.every((vino) => vino.codigoDePrueba));
   assert.deepEqual(
     alpamanta.experiencias.map((experiencia) => experiencia.id).sort(),
     ['alpamanta-arte-vino', 'alpamanta-bienestar', 'alpamanta-naturaleza', 'alpamanta-picnic', 'alpamanta-visita'].sort(),
@@ -143,7 +142,6 @@ test('seed incorpora Alpamanta y Pulenta con vinos y horarios contrastados', asy
   assert.equal(pulenta.vinos.length, 5);
   assert.equal(pulenta.experiencias.length, 1);
   assert.ok(pulenta.vinos.some((vino) => vino.nombre === 'La Flor Sauvignon Blanc'));
-  assert.ok(pulenta.vinos.every((vino) => vino.codigoDePrueba));
   const visitaPulenta = pulenta.experiencias.find((experiencia) => experiencia.id === 'pulenta-visita-degustacion');
   assert.ok(visitaPulenta);
   assert.equal(visitaPulenta.duracionMin, 75);
@@ -161,12 +159,20 @@ test('filtros incompatibles y distancia sin coordenadas se rechazan', async () =
   await request(app).get('/api/bodegas?distanciaMaxKm=10').expect(400);
 });
 test('código textual exacto y desconocido inequívoco', async () => {
-  const vino = await db.vino.findFirstOrThrow();
+  const vino = await db.vino.findUniqueOrThrow({ where: { id: 'zuccardi-serie-a-malbec' } });
   assert.equal(
     (await request(app).get(`/api/vinos/codigo/${vino.codigoBarras}`).expect(200)).body.id,
     vino.id,
   );
   await request(app).get('/api/vinos/codigo/0000000000000').expect(404);
+});
+test('el catálogo admite varios vinos sin código y conserva los EAN verificados', async () => {
+  assert.ok(await db.vino.count({ where: { codigoBarras: null } }) > 1);
+  assert.equal(await db.vino.count({ where: { codigoDePrueba: true } }), 0);
+  const { body } = await request(app).get('/api/vinos/zuccardi-serie-a-malbec').expect(200);
+  assert.equal(body.codigoBarras, '7791728022841');
+  const chandon = await request(app).get('/api/vinos/codigo/7790975198613').expect(200);
+  assert.equal(chandon.body.id, 'chandon-extra-brut');
 });
 test('UPC-A real de la botella se encuentra con 12 dígitos o como EAN-13 con 0 adelante', async () => {
   const vino = await db.vino.findUniqueOrThrow({ where: { id: 'disruptivo-malbec' } });
@@ -174,6 +180,98 @@ test('UPC-A real de la botella se encuentra con 12 dígitos o como EAN-13 con 0 
   assert.equal(vino.codigoDePrueba, false);
   for (const codigo of ['763571852019', '0763571852019'])
     assert.equal((await request(app).get(`/api/vinos/codigo/${codigo}`).expect(200)).body.id, vino.id);
+});
+test('escaneo sirve el catálogo local sin consultar a Open Food Facts', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.error());
+  const { body } = await request(app).get('/api/vinos/escaneo/0763571852019').expect(200);
+  assert.equal(body.origen, 'CATALOGO');
+  assert.equal(body.vino.id, 'disruptivo-malbec');
+  assert.equal(fetch.mock.callCount(), 0);
+});
+test('escaneo externo precarga datos y confirma una ficha privada que puede volver a escanearse', async (t) => {
+  const codigo = '0123456789012';
+  const fetch = t.mock.method(globalThis, 'fetch', async (entrada: URL, opciones: RequestInit) => {
+    assert.equal(entrada.hostname, 'world.openfoodfacts.org');
+    assert.equal(entrada.pathname, `/api/v3/product/${codigo}`);
+    assert.match(new Headers(opciones.headers).get('User-Agent') ?? '', /^WineWay\//);
+    assert.ok(opciones.signal);
+    return Response.json({
+      status: 'success',
+      product: {
+        code: codigo,
+        product_name_es: '  Malbec de prueba  ',
+        brands: 'Bodega de prueba',
+        categories_tags: ['en:wines', 'en:red-wines'],
+      },
+    });
+  });
+  const ruta = `/api/vinos/escaneo/${codigo}`;
+  const privadasAntes = await db.vinoFueraDeCatalogo.count();
+  const consulta = await request(app).get(ruta).expect(200);
+  assert.deepEqual(consulta.body, {
+    origen: 'OPEN_FOOD_FACTS',
+    vino: { codigoBarras: codigo, nombre: 'Malbec de prueba', bodegaNombre: 'Bodega de prueba', tipo: 'Tinto' },
+  });
+  assert.equal(await db.vinoFueraDeCatalogo.count(), privadasAntes);
+  const sesion = await request(app).post('/api/auth/registro').send({
+    ...registro, email: 'escaneo@example.com', username: 'CavaEscaneo',
+  }).expect(201);
+  const headers = { Authorization: `Bearer ${sesion.body.token}` };
+  const confirmacion = await request(app).post('/api/cava/manual').set(headers).send({
+    ...consulta.body.vino, nombre: 'Malbec que degusté', cepasTexto: 'Malbec',
+  }).expect(201);
+  const propia = await request(app).get('/api/vinos/escaneo/123456789012').set(headers).expect(200);
+  assert.equal(propia.body.origen, 'CAVA');
+  assert.equal(propia.body.vino.id, confirmacion.body.vinoManualId);
+  assert.equal(propia.body.vino.nombre, 'Malbec que degusté');
+  assert.equal(fetch.mock.callCount(), 1);
+  await request(app).post('/api/cava').set(headers).send({ vinoManualId: propia.body.vino.id }).expect(201);
+  assert.equal((await request(app).get(ruta).expect(200)).body.origen, 'OPEN_FOOD_FACTS');
+  assert.equal(await db.vino.count({ where: { codigoBarras: codigo } }), 0);
+  await request(app).get(`/api/vinos/codigo/${codigo}`).expect(404);
+});
+test('escaneo distingue código ausente o ajeno a vino de proveedor indisponible', async (t) => {
+  const ruta = '/api/vinos/escaneo/0123456789012';
+  const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 404 }));
+  await request(app).get('/api/vinos/escaneo/abc').expect(404);
+  assert.equal(fetch.mock.callCount(), 0);
+  await request(app).get(ruta).expect(404);
+  fetch.mock.mockImplementation(async (url: unknown) =>
+    url instanceof URL && url.hostname === 'world.openfoodfacts.org'
+      ? Response.json({
+          status: 'success', product: { code: '0123456789012', product_name: 'Jugo', categories_tags: ['en:fruit-juices'] },
+        })
+      : new Response(null, { status: 404 }),
+  );
+  await request(app).get(ruta).expect(404);
+  fetch.mock.mockImplementation(async () => new Response(null, { status: 429 }));
+  const indisponible = await request(app).get(ruta).expect(503);
+  assert.equal(indisponible.body.error.codigo, 'BUSQUEDA_EXTERNA_NO_DISPONIBLE');
+  fetch.mock.mockImplementation(async () => { throw new DOMException('timeout', 'TimeoutError'); });
+  await request(app).get(ruta).expect(503);
+});
+test('escaneo consulta SEPA si Open Food Facts no encuentra el vino o no está disponible', async (t) => {
+  const codigo = '7798074865313';
+  let estadoPrincipal = 404;
+  const fetch = t.mock.method(globalThis, 'fetch', async (url: URL) => {
+    if (url.hostname === 'world.openfoodfacts.org') return new Response(null, { status: estadoPrincipal });
+    assert.equal(url.hostname, 'hysmarcos.github.io');
+    assert.equal(url.pathname, `/superprecios-claros/v1/sku/${codigo}/NACIONAL.json`);
+    return Response.json({
+      ean: codigo,
+      producto: { nombre: 'VINO TINTO MALBEC RESERVA SALENTEIN BOT 750 ML', marca: 'SALENTEIN' },
+      precios: [{ precio_lista: 15000 }],
+    });
+  });
+  for (const estado of [404, 503]) {
+    estadoPrincipal = estado;
+    const { body } = await request(app).get(`/api/vinos/escaneo/${codigo}`).expect(200);
+    assert.deepEqual(body, {
+      origen: 'SEPA',
+      vino: { codigoBarras: codigo, nombre: 'VINO TINTO MALBEC RESERVA SALENTEIN BOT 750 ML', bodegaNombre: 'SALENTEIN', tipo: 'Tinto' },
+    });
+  }
+  assert.equal(fetch.mock.callCount(), 4);
 });
 test('VinoCepa acepta porcentajes de 1 a 100 y la API los expone', async () => {
   const vino = await db.vino.findFirstOrThrow({ include: { cepas: true } });

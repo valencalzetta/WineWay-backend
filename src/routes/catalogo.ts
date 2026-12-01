@@ -3,6 +3,8 @@ import { z } from 'zod';
 import type { DB } from '../prisma.js';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { encontrado, id } from '../utils/http.js';
+import { buscarVinoExterno, variantesCodigo } from '../utils/codigos-vino.js';
+import { exigirSesion } from './auth.js';
 export const incluirBodega = {
   experiencias: { include: { tipo: true, horarios: true } },
   vinos: { include: { cepas: { include: { cepa: true } } } },
@@ -38,6 +40,8 @@ export const incluirVino = {
 } satisfies Prisma.VinoInclude;
 export function rutasCatalogo(db: DB) {
   const r = Router();
+  const vinoPorCodigo = (variantes: string[]) =>
+    db.vino.findFirst({ where: { codigoBarras: { in: variantes } }, include: incluirVino });
   r.get('/catalogo/filtros', async (_req, res) => {
     const bodegas = await db.bodega.findMany({
       where: { activa: true },
@@ -151,16 +155,28 @@ export function rutasCatalogo(db: DB) {
   );
   r.get('/vinos/codigo/:codigo', async (req, res) => {
     const codigo = id.parse(req.params.codigo);
-    // iOS informa los UPC-A (12 dígitos) como EAN-13 con un 0 adelante.
-    const variantes = /^0\d{12}$/.test(codigo) ? [codigo, codigo.slice(1)] : [codigo];
-    res.json(
-      encontrado(
-        await db.vino.findFirst({
-          where: { codigoBarras: { in: variantes } },
-          include: incluirVino,
-        }),
-      ),
-    );
+    res.json(encontrado(await vinoPorCodigo(variantesCodigo(codigo))));
+  });
+  r.get('/vinos/escaneo/:codigo', exigirSesion(db, { opcional: true }), async (req, res) => {
+    res.set('Cache-Control', 'private, no-store');
+    const codigo = id.parse(req.params.codigo);
+    const variantes = variantesCodigo(codigo);
+    const vino = await vinoPorCodigo(variantes);
+    if (vino) {
+      res.json({ origen: 'CATALOGO', vino });
+      return;
+    }
+    if (req.usuarioId) {
+      const privado = await db.vinoFueraDeCatalogo.findFirst({
+        where: { usuarioId: req.usuarioId, codigoBarras: { in: variantes } },
+        orderBy: { id: 'asc' },
+      });
+      if (privado) {
+        res.json({ origen: 'CAVA', vino: privado });
+        return;
+      }
+    }
+    res.json(encontrado(await buscarVinoExterno(codigo)));
   });
   r.get('/vinos/:id', async (req, res) =>
     res.json(

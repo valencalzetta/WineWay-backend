@@ -105,8 +105,12 @@ async function guardarConUnicidad<T>(
 }
 
 
-export function exigirSesion(db: DB): RequestHandler {
+export function exigirSesion(db: DB, { opcional = false } = {}): RequestHandler {
   return async (req, _res, next) => {
+    if (opcional && req.headers.authorization === undefined) {
+      next();
+      return;
+    }
     //Authorization: Bearer <64 caracteres hexadecimales>
     const token = req.headers.authorization?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
     if (!token) throw new ErrorHTTP(401, 'SESION_INVALIDA', 'Iniciá sesión para continuar.');

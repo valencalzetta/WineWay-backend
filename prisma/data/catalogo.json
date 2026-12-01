@@ -1,5 +1,5 @@
 {
-  "nota": "Catálogo de demostración. Precios \"desde\" por persona en ARS y horarios generales de apertura relevados en octubre de 2026: orientativos, no son tarifas ni turnos confirmados. Importes publicados en USD convertidos a 1 USD = 1.500 ARS. Los códigos de barras con prefijo 200 son internos de prueba (rango GS1 de uso interno) y no corresponden a etiquetas reales. ANAIA: el sitio no publica precios actuales de vinos; sus precios en este seed son estimaciones de demostración. Los importes de las experiencias también son ilustrativos y deben confirmarse con la bodega antes de usarse como tarifas. Pulenta Estate y Alpamanta: los precios de vinos y experiencias son importes ilustrativos de demostración, no publicados ni confirmados. Alpamanta publica las horas de inicio de sus experiencias; el calendario de lunes a sábado se contrastó con las guías de Turismo de Luján de Cuyo y Caminos del Vino. Domingo no se ofrece. Las duraciones de picnic, naturaleza, arte y bienestar son estimaciones de demostración porque la web no las informa. Sus coordenadas se toman del enlace de ubicación oficial; las de Pulenta, del enlace oficial de cómo llegar.",
+  "nota": "Catálogo de demostración. Precios \"desde\" por persona en ARS y horarios generales de apertura relevados en octubre de 2026: orientativos, no son tarifas ni turnos confirmados. Importes publicados en USD convertidos a 1 USD = 1.500 ARS. Los códigos de barras son EAN o UPC verificados. Los vinos sin un código confirmado tienen codigoBarras nulo. Los EAN agregados en noviembre de 2026 se contrastaron con el listado de Coto y la API Superprecios Claros (datos SEPA). ANAIA: el sitio no publica precios actuales de vinos; sus precios en este seed son estimaciones de demostración. Los importes de las experiencias también son ilustrativos y deben confirmarse con la bodega antes de usarse como tarifas. Pulenta Estate y Alpamanta: los precios de vinos y experiencias son importes ilustrativos de demostración, no publicados ni confirmados. Alpamanta publica las horas de inicio de sus experiencias; el calendario de lunes a sábado se contrastó con las guías de Turismo de Luján de Cuyo y Caminos del Vino. Domingo no se ofrece. Las duraciones de picnic, naturaleza, arte y bienestar son estimaciones de demostración porque la web no las informa. Sus coordenadas se toman del enlace de ubicación oficial; las de Pulenta, del enlace oficial de cómo llegar.",
   "tiposExperiencia": [
     {
       "id": "visita-cata",
@@ -208,8 +208,7 @@
           "nombre": "Catena Zapata Malbec Argentino",
           "descripcion": "Vino del catálogo de demostración de Catena Zapata.",
           "precioCentavos": 2500000,
-          "codigoBarras": "2000000000015",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -225,8 +224,7 @@
           "nombre": "Adrianna Vineyard River Stones",
           "descripcion": "Tinto de Catena Zapata. Malbec.",
           "precioCentavos": 21000000,
-          "codigoBarras": "2000000000022",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -242,8 +240,7 @@
           "nombre": "White Bones",
           "descripcion": "Blanco de Catena Zapata. Chardonnay.",
           "precioCentavos": 18000000,
-          "codigoBarras": "2000000000039",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -259,8 +256,7 @@
           "nombre": "Catena Zapata Estiba Reservada",
           "descripcion": "Tinto de Catena Zapata. Corte de varias cepas.",
           "precioCentavos": 26000000,
-          "codigoBarras": "2000000000046",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -532,8 +528,7 @@
           "nombre": "Concreto Malbec",
           "descripcion": "Vino del catálogo de demostración de Familia Zuccardi.",
           "precioCentavos": 2500000,
-          "codigoBarras": "2000000000053",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -549,8 +544,7 @@
           "nombre": "Piedra Infinita",
           "descripcion": "Tinto de Familia Zuccardi. Malbec.",
           "precioCentavos": 19500000,
-          "codigoBarras": "2000000000060",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -566,8 +560,7 @@
           "nombre": "Aluvional Gualtallary",
           "descripcion": "Tinto de Familia Zuccardi. Malbec.",
           "precioCentavos": 12000000,
-          "codigoBarras": "2000000000077",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -583,8 +576,7 @@
           "nombre": "Fósil",
           "descripcion": "Blanco de Familia Zuccardi. Chardonnay.",
           "precioCentavos": 8500000,
-          "codigoBarras": "2000000000084",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -601,7 +593,6 @@
           "descripcion": "Tinto de Familia Zuccardi. Malbec.",
           "precioCentavos": 1950000,
           "codigoBarras": "7791728022841",
-          "codigoDePrueba": false,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -734,8 +725,7 @@
           "nombre": "Salentein Single Vineyard",
           "descripcion": "Vino del catálogo de demostración de Bodega Salentein.",
           "precioCentavos": 2500000,
-          "codigoBarras": "2000000000091",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -751,8 +741,7 @@
           "nombre": "Salentein Numina Gran Corte",
           "descripcion": "Tinto de Bodega Salentein. Corte de varias cepas.",
           "precioCentavos": 1840000,
-          "codigoBarras": "2000000000107",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -768,8 +757,7 @@
           "nombre": "Salentein Primus Malbec",
           "descripcion": "Tinto de Bodega Salentein. Malbec.",
           "precioCentavos": 6500000,
-          "codigoBarras": "2000000000114",
-          "codigoDePrueba": true,
+          "codigoBarras": "7798074860141",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -785,8 +773,7 @@
           "nombre": "Salentein Reserve Sauvignon Blanc",
           "descripcion": "Blanco de Bodega Salentein. Sauvignon Blanc.",
           "precioCentavos": 1150000,
-          "codigoBarras": "2000000000121",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -932,8 +919,7 @@
           "nombre": "Chandon Cuvée Reserve Blanc de Noirs",
           "descripcion": "Espumante de Chandon Argentina. Pinot Noir.",
           "precioCentavos": 1650000,
-          "codigoBarras": "2000000000138",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Espumante",
           "perfil": "Burbujeante",
           "cepas": [
@@ -949,8 +935,7 @@
           "nombre": "Chandon Extra Brut",
           "descripcion": "Espumante de Chandon Argentina. Chardonnay, Pinot Noir.",
           "precioCentavos": 1100000,
-          "codigoBarras": "2000000000145",
-          "codigoDePrueba": true,
+          "codigoBarras": "7790975198613",
           "tipo": "Espumante",
           "perfil": "Burbujeante",
           "cepas": [
@@ -970,8 +955,7 @@
           "nombre": "Chandon Délice",
           "descripcion": "Espumante de Chandon Argentina. Chardonnay, Semillón.",
           "precioCentavos": 1150000,
-          "codigoBarras": "2000000000152",
-          "codigoDePrueba": true,
+          "codigoBarras": "7790975198651",
           "tipo": "Espumante",
           "perfil": "Burbujeante",
           "cepas": [
@@ -1109,8 +1093,7 @@
           "nombre": "Andeluna Pasionado Cuatro Cepas",
           "descripcion": "Tinto de Andeluna Cellars. Corte de varias cepas.",
           "precioCentavos": 4500000,
-          "codigoBarras": "2000000000169",
-          "codigoDePrueba": true,
+          "codigoBarras": "7798116660173",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -1126,8 +1109,7 @@
           "nombre": "Andeluna Altitud Merlot",
           "descripcion": "Tinto de Andeluna Cellars. Merlot.",
           "precioCentavos": 1800000,
-          "codigoBarras": "2000000000176",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -1143,8 +1125,7 @@
           "nombre": "Andeluna Enólogos Cabernet Franc",
           "descripcion": "Tinto de Andeluna Cellars. Cabernet Franc.",
           "precioCentavos": 1250000,
-          "codigoBarras": "2000000000183",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -1265,8 +1246,7 @@
           "nombre": "Alfa Crux Malbec",
           "descripcion": "Tinto de Alfa Crux (ex O. Fournier). Malbec.",
           "precioCentavos": 4800000,
-          "codigoBarras": "2000000000190",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -1281,8 +1261,7 @@
           "nombre": "Crux Beta Tempranillo",
           "descripcion": "Tinto de Alfa Crux (ex O. Fournier). Tempranillo.",
           "precioCentavos": 2200000,
-          "codigoBarras": "2000000000206",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -1297,8 +1276,7 @@
           "nombre": "Crux Sauvignon Blanc",
           "descripcion": "Blanco de Alfa Crux (ex O. Fournier). Sauvignon Blanc.",
           "precioCentavos": 1200000,
-          "codigoBarras": "2000000000213",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -1388,8 +1366,7 @@
           "nombre": "Finca Altamira",
           "descripcion": "Tinto de Achaval-Ferrer. Malbec.",
           "precioCentavos": 19000000,
-          "codigoBarras": "2000000000220",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -1405,8 +1382,7 @@
           "nombre": "Achaval-Ferrer Quimera",
           "descripcion": "Tinto de Achaval-Ferrer. Corte de varias cepas.",
           "precioCentavos": 4600000,
-          "codigoBarras": "2000000000237",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -1422,8 +1398,7 @@
           "nombre": "Finca Bella Vista",
           "descripcion": "Tinto de Achaval-Ferrer. Malbec.",
           "precioCentavos": 19000000,
-          "codigoBarras": "2000000000244",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -1569,8 +1544,7 @@
           "nombre": "Owen's Vineyard Cabernet Sauvignon",
           "descripcion": "Tinto de Casarena Bodega y Viñedos. Cabernet Sauvignon.",
           "precioCentavos": 2900000,
-          "codigoBarras": "2000000000251",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -1586,8 +1560,7 @@
           "nombre": "Jamilla's Vineyard Malbec",
           "descripcion": "Tinto de Casarena Bodega y Viñedos. Malbec.",
           "precioCentavos": 2900000,
-          "codigoBarras": "2000000000268",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -1603,8 +1576,7 @@
           "nombre": "Casarena 505 Syrah",
           "descripcion": "Tinto de Casarena Bodega y Viñedos. Syrah.",
           "precioCentavos": 900000,
-          "codigoBarras": "2000000000275",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -1736,8 +1708,7 @@
           "nombre": "DiamAndes de Uco Gran Reserva",
           "descripcion": "Tinto de Bodega DiamAndes. Corte de varias cepas.",
           "precioCentavos": 4200000,
-          "codigoBarras": "2000000000282",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -1753,8 +1724,7 @@
           "nombre": "DiamAndes de Uco Viognier",
           "descripcion": "Blanco de Bodega DiamAndes. Viognier.",
           "precioCentavos": 1950000,
-          "codigoBarras": "2000000000299",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -1770,8 +1740,7 @@
           "nombre": "Perlita Malbec – Syrah",
           "descripcion": "Tinto de Bodega DiamAndes. Malbec, Syrah.",
           "precioCentavos": 1100000,
-          "codigoBarras": "2000000000305",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -1920,8 +1889,7 @@
           "nombre": "La Azul Gran Reserva",
           "descripcion": "Tinto de Bodega La Azul. Malbec, Cabernet Sauvignon.",
           "precioCentavos": 3500000,
-          "codigoBarras": "2000000000312",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -1941,8 +1909,7 @@
           "nombre": "La Azul Reserva Cabernet Franc",
           "descripcion": "Tinto de Bodega La Azul. Cabernet Franc.",
           "precioCentavos": 1700000,
-          "codigoBarras": "2000000000329",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -1958,8 +1925,7 @@
           "nombre": "La Azul Sauvignon Blanc",
           "descripcion": "Blanco de Bodega La Azul. Sauvignon Blanc.",
           "precioCentavos": 950000,
-          "codigoBarras": "2000000000336",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -2104,8 +2070,7 @@
           "nombre": "Luigi Bosca Los Nobles Field Blend",
           "descripcion": "Tinto de Bodega Luigi Bosca. Corte de varias cepas.",
           "precioCentavos": 5400000,
-          "codigoBarras": "2000000000343",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -2120,8 +2085,7 @@
           "nombre": "Luigi Bosca De Sangre Malbec DOC",
           "descripcion": "Tinto de Bodega Luigi Bosca. Malbec.",
           "precioCentavos": 2600000,
-          "codigoBarras": "2000000000350",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -2137,8 +2101,7 @@
           "nombre": "Luigi Bosca Gala 1",
           "descripcion": "Tinto de Bodega Luigi Bosca. Malbec, Petit Verdot, Tannat.",
           "precioCentavos": 3200000,
-          "codigoBarras": "2000000000367",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -2343,8 +2306,7 @@
           "nombre": "Gernot Langes",
           "descripcion": "Tinto de Bodega Norton. Corte de varias cepas.",
           "precioCentavos": 11500000,
-          "codigoBarras": "2000000000374",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -2360,8 +2322,7 @@
           "nombre": "Norton Lote Malbec",
           "descripcion": "Tinto de Bodega Norton. Malbec.",
           "precioCentavos": 2800000,
-          "codigoBarras": "2000000000381",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -2376,8 +2337,7 @@
           "nombre": "Norton Elegido Chardonnay",
           "descripcion": "Blanco de Bodega Norton. Chardonnay.",
           "precioCentavos": 700000,
-          "codigoBarras": "2000000000398",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -2498,8 +2458,7 @@
           "nombre": "Ruca Malen Capítulos Malbec",
           "descripcion": "Tinto de Bodega Ruca Malen. Malbec.",
           "precioCentavos": 1650000,
-          "codigoBarras": "2000000000404",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -2514,8 +2473,7 @@
           "nombre": "Ruca Malen Infinitos Cabernet Franc",
           "descripcion": "Tinto de Bodega Ruca Malen. Cabernet Franc.",
           "precioCentavos": 1100000,
-          "codigoBarras": "2000000000411",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -2712,8 +2670,7 @@
           "nombre": "Séptimo Día Malbec",
           "descripcion": "Tinto de Bodega Séptima. Malbec.",
           "precioCentavos": 1150000,
-          "codigoBarras": "2000000000428",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -2728,8 +2685,7 @@
           "nombre": "Séptima Obra Cabernet Sauvignon",
           "descripcion": "Tinto de Bodega Séptima. Cabernet Sauvignon.",
           "precioCentavos": 1600000,
-          "codigoBarras": "2000000000435",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -2745,8 +2701,7 @@
           "nombre": "María Codorníu",
           "descripcion": "Espumante de Bodega Séptima. Pinot Noir, Chardonnay.",
           "precioCentavos": 1050000,
-          "codigoBarras": "2000000000442",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Espumante",
           "perfil": "Burbujeante",
           "cepas": [
@@ -2837,8 +2792,7 @@
           "nombre": "SinFin El Interminable",
           "descripcion": "Tinto de Bodega SinFin. Corte de varias cepas.",
           "precioCentavos": 3200000,
-          "codigoBarras": "2000000000459",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -2854,8 +2808,7 @@
           "nombre": "SinFin Guarda Cabernet Franc",
           "descripcion": "Tinto de Bodega SinFin. Cabernet Franc.",
           "precioCentavos": 1550000,
-          "codigoBarras": "2000000000466",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -2871,8 +2824,7 @@
           "nombre": "Fugaz White Blend",
           "descripcion": "Blanco de Bodega SinFin. Corte de varias cepas.",
           "precioCentavos": 900000,
-          "codigoBarras": "2000000000473",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -3016,8 +2968,7 @@
           "nombre": "Iscay Syrah – Viognier",
           "descripcion": "Tinto de Bodega Trapiche. Syrah, Viognier.",
           "precioCentavos": 6800000,
-          "codigoBarras": "2000000000480",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3037,8 +2988,7 @@
           "nombre": "Trapiche Terroir Series Malbec",
           "descripcion": "Tinto de Bodega Trapiche. Malbec.",
           "precioCentavos": 4500000,
-          "codigoBarras": "2000000000497",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3053,8 +3003,7 @@
           "nombre": "Fond de Cave Gran Reserva Cabernet Sauvignon",
           "descripcion": "Tinto de Bodega Trapiche. Cabernet Sauvignon.",
           "precioCentavos": 2590000,
-          "codigoBarras": "2000000000503",
-          "codigoDePrueba": true,
+          "codigoBarras": "7790240042467",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3175,8 +3124,7 @@
           "nombre": "Vistalba Corte A",
           "descripcion": "Tinto de Bodega Vistalba. Malbec, Bonarda, Cabernet Sauvignon.",
           "precioCentavos": 3800000,
-          "codigoBarras": "2000000000510",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3200,8 +3148,7 @@
           "nombre": "Vistalba Corte B",
           "descripcion": "Tinto de Bodega Vistalba. Malbec, Cabernet Sauvignon, Bonarda.",
           "precioCentavos": 2100000,
-          "codigoBarras": "2000000000527",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3225,8 +3172,7 @@
           "nombre": "Tomero Petit Verdot",
           "descripcion": "Tinto de Bodega Vistalba. Petit Verdot.",
           "precioCentavos": 1050000,
-          "codigoBarras": "2000000000534",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3371,8 +3317,7 @@
           "nombre": "Montchenot 15 Años",
           "descripcion": "Tinto de Bodegas López. Corte de varias cepas.",
           "precioCentavos": 4800000,
-          "codigoBarras": "2000000000541",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3388,8 +3333,7 @@
           "nombre": "Château Vieux",
           "descripcion": "Tinto de Bodegas López. Corte de varias cepas.",
           "precioCentavos": 1630000,
-          "codigoBarras": "2000000000558",
-          "codigoDePrueba": true,
+          "codigoBarras": "7790336033508",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3405,8 +3349,7 @@
           "nombre": "Rincón de López Malbec",
           "descripcion": "Tinto de Bodegas López. Malbec.",
           "precioCentavos": 620000,
-          "codigoBarras": "2000000000565",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3550,8 +3493,7 @@
           "nombre": "Gran Enemigo Gualtallary",
           "descripcion": "Tinto de Casa Vigil. Cabernet Franc.",
           "precioCentavos": 6400000,
-          "codigoBarras": "2000000000572",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3567,8 +3509,7 @@
           "nombre": "El Enemigo Chardonnay",
           "descripcion": "Blanco de Casa Vigil. Chardonnay.",
           "precioCentavos": 2600000,
-          "codigoBarras": "2000000000589",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -3584,8 +3525,7 @@
           "nombre": "El Enemigo Malbec",
           "descripcion": "Tinto de Casa Vigil. Malbec.",
           "precioCentavos": 2400000,
-          "codigoBarras": "2000000000596",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3730,8 +3670,7 @@
           "nombre": "Santa Julia Magna",
           "descripcion": "Tinto de Bodega Santa Julia. Corte de varias cepas.",
           "precioCentavos": 1250000,
-          "codigoBarras": "2000000000602",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3747,8 +3686,7 @@
           "nombre": "Tintillo",
           "descripcion": "Tinto de Bodega Santa Julia. Malbec, Bonarda.",
           "precioCentavos": 780000,
-          "codigoBarras": "2000000000619",
-          "codigoDePrueba": true,
+          "codigoBarras": "7791728010534",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3768,8 +3706,7 @@
           "nombre": "Santa Julia Orgánico Malbec",
           "descripcion": "Tinto de Bodega Santa Julia. Malbec.",
           "precioCentavos": 700000,
-          "codigoBarras": "2000000000626",
-          "codigoDePrueba": true,
+          "codigoBarras": "7791728019155",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3856,8 +3793,7 @@
           "nombre": "Apartado Gran Malbec",
           "descripcion": "Tinto de Rutini Wines. Malbec.",
           "precioCentavos": 5500000,
-          "codigoBarras": "2000000000633",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3873,8 +3809,7 @@
           "nombre": "Rutini Colección Cabernet Franc",
           "descripcion": "Tinto de Rutini Wines. Cabernet Franc.",
           "precioCentavos": 2400000,
-          "codigoBarras": "2000000000640",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3890,8 +3825,7 @@
           "nombre": "Rutini Antología",
           "descripcion": "Tinto de Rutini Wines. Corte de varias cepas.",
           "precioCentavos": 8500000,
-          "codigoBarras": "2000000000657",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -4037,8 +3971,7 @@
           "nombre": "Lindaflor Malbec",
           "descripcion": "Tinto de Bodega Monteviejo (Clos de los Siete). Malbec.",
           "precioCentavos": 5800000,
-          "codigoBarras": "2000000000664",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -4054,8 +3987,7 @@
           "nombre": "Clos de los Siete",
           "descripcion": "Tinto de Bodega Monteviejo (Clos de los Siete). Malbec y otras cepas.",
           "precioCentavos": 1650000,
-          "codigoBarras": "2000000000671",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -4075,8 +4007,7 @@
           "nombre": "Petite Fleur Chardonnay",
           "descripcion": "Blanco de Bodega Monteviejo (Clos de los Siete). Chardonnay.",
           "precioCentavos": 1500000,
-          "codigoBarras": "2000000000688",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -4221,8 +4152,7 @@
           "nombre": "Terrazas de los Andes Parcel Malbec",
           "descripcion": "Tinto de Terrazas de los Andes. Malbec.",
           "precioCentavos": 13000000,
-          "codigoBarras": "2000000000695",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -4238,8 +4168,7 @@
           "nombre": "Terrazas de los Andes Grand Cabernet Sauvignon",
           "descripcion": "Tinto de Terrazas de los Andes. Cabernet Sauvignon.",
           "precioCentavos": 3400000,
-          "codigoBarras": "2000000000701",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -4255,8 +4184,7 @@
           "nombre": "Terrazas de los Andes Reserva Torrontés",
           "descripcion": "Blanco de Terrazas de los Andes. Torrontés.",
           "precioCentavos": 1150000,
-          "codigoBarras": "2000000000718",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -4389,8 +4317,7 @@
           "nombre": "Don Nicanor Barrel Select Malbec",
           "descripcion": "Tinto de Nieto Senetiner. Malbec.",
           "precioCentavos": 2200000,
-          "codigoBarras": "2000000000725",
-          "codigoDePrueba": true,
+          "codigoBarras": "7790070760968",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -4406,8 +4333,7 @@
           "nombre": "Don Nicanor Villa Blanca Bonarda",
           "descripcion": "Tinto de Nieto Senetiner. Bonarda.",
           "precioCentavos": 3500000,
-          "codigoBarras": "2000000000732",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -4422,8 +4348,7 @@
           "nombre": "Emilia Malbec – Bonarda",
           "descripcion": "Tinto de Nieto Senetiner. Malbec, Bonarda.",
           "precioCentavos": 750000,
-          "codigoBarras": "2000000000749",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -4560,8 +4485,7 @@
           "nombre": "Decero Mini Ediciones Petit Verdot",
           "descripcion": "Tinto de Finca Decero. Petit Verdot.",
           "precioCentavos": 3400000,
-          "codigoBarras": "2000000000756",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -4577,8 +4501,7 @@
           "nombre": "Decero Owl Bite Cabernet Sauvignon",
           "descripcion": "Tinto de Finca Decero. Cabernet Sauvignon.",
           "precioCentavos": 2400000,
-          "codigoBarras": "2000000000763",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -4594,8 +4517,7 @@
           "nombre": "Decero Remolinos Vineyard Malbec",
           "descripcion": "Tinto de Finca Decero. Malbec.",
           "precioCentavos": 1450000,
-          "codigoBarras": "2000000000770",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -4970,8 +4892,7 @@
           "nombre": "Tinto de Agrelo",
           "descripcion": "Fruta roja fresca, acidez media y expresión amable del terroir de Agrelo. La composición varietal puede variar por añada.",
           "precioCentavos": 1800000,
-          "codigoBarras": "2000000000787",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Fresco",
           "cepas": [
@@ -4987,8 +4908,7 @@
           "nombre": "Blanco de Agrelo",
           "descripcion": "Blend blanco de Sauvignon Blanc y Viognier, fresco y equilibrado, con notas florales, de durazno y cítricos.",
           "precioCentavos": 1800000,
-          "codigoBarras": "2000000000794",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -5008,8 +4928,7 @@
           "nombre": "Cabernet Franc",
           "descripcion": "Rojo rubí, con notas de pimiento asado y especias; combina fruta y especias en boca.",
           "precioCentavos": 2400000,
-          "codigoBarras": "2000000000800",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5025,8 +4944,7 @@
           "nombre": "Cofermentado",
           "descripcion": "Rojo profundo con matices violetas, aromas de frutos rojos y notas florales; entrada dulce, cuerpo medio y final persistente.",
           "precioCentavos": 2400000,
-          "codigoBarras": "2000000001005",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5042,8 +4960,7 @@
           "nombre": "Rosé",
           "descripcion": "Aromas de frutos rojos, pomelo rosado y frutilla; entrada dulce y textura untuosa.",
           "precioCentavos": 2200000,
-          "codigoBarras": "2000000000817",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Rosado",
           "perfil": "Fresco",
           "cepas": [
@@ -5059,8 +4976,7 @@
           "nombre": "Malbec",
           "descripcion": "Color intenso y aromas florales y de frutos rojos; entrada dulce y equilibrada.",
           "precioCentavos": 2400000,
-          "codigoBarras": "2000000000824",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5076,8 +4992,7 @@
           "nombre": "Cabernet Sauvignon",
           "descripcion": "Color rojo profundo, especias, pimienta y frutos negros; buen volumen y final largo.",
           "precioCentavos": 2400000,
-          "codigoBarras": "2000000000831",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5093,8 +5008,7 @@
           "nombre": "Sauvignon Blanc",
           "descripcion": "Herbal, con predominio de ruda y notas cítricas; amarillo brillante con matices verdosos.",
           "precioCentavos": 2200000,
-          "codigoBarras": "2000000000848",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -5110,8 +5024,7 @@
           "nombre": "Gran Cabernet Sauvignon",
           "descripcion": "Notas vegetales de pimienta y aceituna negra, con ahumados, vainilla y chocolate aportados por el roble.",
           "precioCentavos": 4200000,
-          "codigoBarras": "2000000000855",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5127,8 +5040,7 @@
           "nombre": "Gran Malbec",
           "descripcion": "Rojo intenso; el roble aporta sutilezas de vainilla y chocolate junto a aromas de frutos rojos.",
           "precioCentavos": 4200000,
-          "codigoBarras": "2000000000862",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5144,8 +5056,7 @@
           "nombre": "Gran Viognier",
           "descripcion": "Aromas de flores blancas, frutos tropicales y durazno, con notas de vainilla y persistencia.",
           "precioCentavos": 4200000,
-          "codigoBarras": "2000000000879",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -5161,8 +5072,7 @@
           "nombre": "Gran Cabernet Franc",
           "descripcion": "Rojo rubí, con notas de pimiento asado y especias; fruta y especias en boca.",
           "precioCentavos": 4200000,
-          "codigoBarras": "2000000000886",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5178,8 +5088,7 @@
           "nombre": "Gran Rosé",
           "descripcion": "Color rosa suave, aromas florales y cítricos; fresco, persistente y frutal.",
           "precioCentavos": 3800000,
-          "codigoBarras": "2000000000893",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Rosado",
           "perfil": "Fresco",
           "cepas": [
@@ -5195,8 +5104,7 @@
           "nombre": "Gran Rosé Extra Brut",
           "descripcion": "Color piel de cebolla, con aromas de ciruelas, frambuesas y cerezas; refrescante y voluptuoso.",
           "precioCentavos": 4200000,
-          "codigoBarras": "2000000000909",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Espumante",
           "perfil": "Fresco",
           "cepas": [
@@ -5212,8 +5120,7 @@
           "nombre": "Gran Sauvignon Blanc",
           "descripcion": "Partida de hileras seleccionadas de Agrelo, fermentada en partes iguales en acero y roble francés.",
           "precioCentavos": 4200000,
-          "codigoBarras": "2000000000916",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -5229,8 +5136,7 @@
           "nombre": "Grand Assemblage Malbec Cabernet Sauvignon",
           "descripcion": "Blend de Malbec y Cabernet Sauvignon con aromas de fruta negra, especias, chocolate y vainilla.",
           "precioCentavos": 6500000,
-          "codigoBarras": "2000000000923",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5251,7 +5157,6 @@
           "descripcion": "Rojo rubí, con aromas de ciruelas y arándanos; franco, equilibrado y persistente.",
           "precioCentavos": 5500000,
           "codigoBarras": "763571852019",
-          "codigoDePrueba": false,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5267,8 +5172,7 @@
           "nombre": "Disruptivo Merlot",
           "descripcion": "Color rubí, con aromas de hoja de tomate y especias; textura suave en boca.",
           "precioCentavos": 5500000,
-          "codigoBarras": "2000000000947",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5284,8 +5188,7 @@
           "nombre": "Disruptivo Syrah",
           "descripcion": "Rojo brillante, con aromas de frutas negras y grosellas; elegante y persistente.",
           "precioCentavos": 5500000,
-          "codigoBarras": "2000000000954",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5301,8 +5204,7 @@
           "nombre": "Disruptivo Pinot Noir",
           "descripcion": "Rojo pálido, con notas de regaliz, zarzamora y cassis; suave y persistente.",
           "precioCentavos": 5500000,
-          "codigoBarras": "2000000000961",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5318,8 +5220,7 @@
           "nombre": "Disruptivo Petit Verdot",
           "descripcion": "Rojo violáceo, con notas herbales, frutos rojos y especias; equilibrado, intenso y aterciopelado.",
           "precioCentavos": 5500000,
-          "codigoBarras": "2000000000978",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5335,8 +5236,7 @@
           "nombre": "Oblivion Cabernet Sauvignon",
           "descripcion": "Vino complejo, de buena estructura y taninos sedosos; equilibrado y untuoso.",
           "precioCentavos": 12000000,
-          "codigoBarras": "2000000000985",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5352,8 +5252,7 @@
           "nombre": "Oblivion Blend",
           "descripcion": "Blend robusto y envolvente, de entrada amplia y sedosa que anticipa su complejidad.",
           "precioCentavos": 12000000,
-          "codigoBarras": "2000000000992",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5719,8 +5618,7 @@
           "nombre": "Natal Malbec",
           "descripcion": "Malbec joven de Ugarteche, sin paso por barrica; perfil fresco y frutado.",
           "precioCentavos": 2200000,
-          "codigoBarras": "2000000001012",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Fresco",
           "cepas": [
@@ -5736,8 +5634,7 @@
           "nombre": "Natal Cabernet Sauvignon",
           "descripcion": "Cabernet Sauvignon joven de primera zona, sin paso por barrica.",
           "precioCentavos": 2200000,
-          "codigoBarras": "2000000001029",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Fresco",
           "cepas": [
@@ -5753,8 +5650,7 @@
           "nombre": "Campal Malbec",
           "descripcion": "Malbec natural de un solo viñedo, sin sulfitos agregados según la bodega.",
           "precioCentavos": 3200000,
-          "codigoBarras": "2000000001036",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Fresco",
           "cepas": [
@@ -5770,8 +5666,7 @@
           "nombre": "Estate Malbec",
           "descripcion": "Malbec varietal criado 10 meses en barrica de roble francés.",
           "precioCentavos": 4800000,
-          "codigoBarras": "2000000001043",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5787,8 +5682,7 @@
           "nombre": "Estate Cabernet Sauvignon",
           "descripcion": "Cabernet Sauvignon varietal criado 10 meses en barrica de roble francés.",
           "precioCentavos": 4800000,
-          "codigoBarras": "2000000001050",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5803,8 +5697,7 @@
           "nombre": "Estate Cabernet Franc",
           "descripcion": "Cabernet Franc con notas herbales, criado 10 meses en barrica de roble francés.",
           "precioCentavos": 4800000,
-          "codigoBarras": "2000000001067",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5820,8 +5713,7 @@
           "nombre": "Estate Chardonnay",
           "descripcion": "Chardonnay varietal criado 10 meses en barrica de roble francés.",
           "precioCentavos": 4800000,
-          "codigoBarras": "2000000001074",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -5837,8 +5729,7 @@
           "nombre": "Alpamanta Malbec",
           "descripcion": "Malbec sin filtrado, criado en fudres de roble austríaco.",
           "precioCentavos": 6200000,
-          "codigoBarras": "2000000001081",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5854,8 +5745,7 @@
           "nombre": "Alpamanta Chardonnay",
           "descripcion": "Chardonnay fermentado en parte con pieles y criado en fudres de roble austríaco.",
           "precioCentavos": 6200000,
-          "codigoBarras": "2000000001098",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -5871,8 +5761,7 @@
           "nombre": "Alpamanta Cabernet Sauvignon / Cabernet Franc",
           "descripcion": "Corte equilibrado de Cabernet Sauvignon y Cabernet Franc, criado en fudres de roble austríaco.",
           "precioCentavos": 6200000,
-          "codigoBarras": "2000000001104",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5892,8 +5781,7 @@
           "nombre": "Terroir Malbec",
           "descripcion": "Malbec de partidas limitadas, criado 18 meses en barrica nueva de roble francés.",
           "precioCentavos": 9800000,
-          "codigoBarras": "2000000001111",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -5909,8 +5797,7 @@
           "nombre": "Breva Rosé Syrah",
           "descripcion": "Rosado natural de Syrah elaborado en huevos de concreto.",
           "precioCentavos": 5200000,
-          "codigoBarras": "2000000001128",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Rosado",
           "perfil": "Fresco",
           "cepas": [
@@ -5926,8 +5813,7 @@
           "nombre": "Respect Malbec",
           "descripcion": "Malbec elaborado con los primeros racimos de cada planta, según la bodega.",
           "precioCentavos": 14500000,
-          "codigoBarras": "2000000001135",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -6178,8 +6064,7 @@
           "nombre": "La Flor Malbec",
           "descripcion": "Malbec de la línea La Flor de Pulenta Wines.",
           "precioCentavos": 2500000,
-          "codigoBarras": "2000000001142",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -6195,8 +6080,7 @@
           "nombre": "La Flor Cabernet Sauvignon",
           "descripcion": "Cabernet Sauvignon de la línea La Flor de Pulenta Wines.",
           "precioCentavos": 2500000,
-          "codigoBarras": "2000000001159",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -6212,8 +6096,7 @@
           "nombre": "La Flor Blend",
           "descripcion": "Vino de corte de la línea La Flor de Pulenta Wines.",
           "precioCentavos": 2500000,
-          "codigoBarras": "2000000001166",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -6229,8 +6112,7 @@
           "nombre": "La Flor Sauvignon Blanc",
           "descripcion": "Sauvignon Blanc de la línea La Flor de Pulenta Wines.",
           "precioCentavos": 2500000,
-          "codigoBarras": "2000000001173",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -6246,8 +6128,7 @@
           "nombre": "La Flor Malbec Rosé",
           "descripcion": "Rosado elaborado con Malbec; la ficha técnica oficial documenta la cosecha 2021.",
           "precioCentavos": 2500000,
-          "codigoBarras": "2000000001180",
-          "codigoDePrueba": true,
+          "codigoBarras": null,
           "tipo": "Rosado",
           "perfil": "Fresco",
           "cepas": [

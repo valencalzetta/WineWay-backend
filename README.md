@@ -37,7 +37,7 @@ La estructura y relaciones están definidas en `prisma/schema.prisma`. Los datos
 ## Base y catálogo
 
 - `prisma/schema.prisma`: entidades y relaciones; `prisma/migrations/`: estructura e integridad.
-- `prisma/data/catalogo.json`: bodegas, experiencias, horarios, vinos, cepas, tipos y ratings **de demostración**. Los precios de ANAIA, Alpamanta y Pulenta Estate son estimaciones porque sus sitios no publican tarifas actuales. Alpamanta publica los horarios de cada experiencia; los días de lunes a sábado se verificaron en las guías de Turismo de Luján de Cuyo y Caminos del Vino. Para picnic, naturaleza, arte y bienestar, la duración es una estimación de demostración y está señalada. Los códigos de barras con prefijo `200` son internos de prueba (rango GS1 reservado para uso interno): se pueden escanear con `docs/codigos-de-prueba.html`. Para reconocer botellas reales, reemplazarlos por el EAN impreso en cada botella y poner `codigoDePrueba: false`. Una coincidencia desconocida ofrece carga manual privada.
+- `prisma/data/catalogo.json` contiene bodegas, experiencias, horarios, vinos, cepas, tipos y ratings **de demostración**. Los precios de ANAIA, Alpamanta y Pulenta Estate son estimaciones porque sus sitios no publican tarifas actuales. Alpamanta publica los horarios de cada experiencia. Los días de lunes a sábado se verificaron en las guías de Turismo de Luján de Cuyo y Caminos del Vino. Para picnic, naturaleza, arte y bienestar, la duración es una estimación de demostración y está señalada. Los vinos tienen un EAN o UPC verificado o `codigoBarras: null`. Los EAN agregados en noviembre de 2026 se contrastaron con [Coto](https://www.coto.com.ar/appcotows/preciosleyqr/pricelist_185.html) y [Superprecios Claros](https://github.com/hysmarcos/superprecios-claros#fuente-de-los-datos-y-licencia), que publica datos de SEPA.
 - `prisma/seed.ts`: valida ese archivo y lo importa con Prisma, dentro de una transacción. Exige al menos una cepa por vino. Repetir `db:seed` actualiza el catálogo desde el archivo; no borra datos de usuarios. Los registros que se retiran se marcan inactivos en el archivo.
 - `db:init`: aplica migraciones, genera cliente y carga catálogo. No usar `db push`: omitiría las restricciones SQL personalizadas.
 - Para actualizar una SQLite existente con cambios de catálogo, primero traer la versión nueva del repositorio y ejecutar `npm run db:seed` desde la raíz. No hace falta migración si no cambió el schema. El seed actualiza el catálogo sin borrar usuarios ni datos personales.
@@ -59,6 +59,7 @@ Base `/api`. Recursos privados: header `Authorization: Bearer TOKEN`. Cada usuar
 | `GET /bodegas`, `/bodegas/:id` | Catálogo/detalle; lista paginada `{items,total,pagina,limite}` |
 | `GET /catalogo/filtros`, `/cepas`, `/tipos-experiencia` | Opciones derivadas del catálogo |
 | `GET /vinos/:id`, `/vinos/codigo/:codigo` | Ficha/escaneo por código exacto textual |
+| `GET /vinos/escaneo/:codigo` | Catálogo, cava propia con sesión o sugerencia de una fuente externa |
 | `POST /auth/registro`, `/auth/login`, `/auth/logout` | Registro, sesión y revocación |
 | `GET /auth/disponibilidad?username=...&email=...` | Comprueba disponibilidad antes de registrar o editar; acepta uno o ambos datos |
 | `GET/PATCH/DELETE /yo` | Cuenta propia y baja con datos privados |
@@ -69,6 +70,14 @@ Base `/api`. Recursos privados: header `Authorization: Bearer TOKEN`. Cada usuar
 | `GET/POST /rutas`, `GET/PATCH/DELETE /rutas/:id` | Múltiples rutas personales |
 | `POST /rutas/generar` | Genera y guarda un itinerario con favoritas e imprescindibles |
 | `POST /rutas/:id/visitas`, `PATCH/DELETE /rutas/:id/visitas/:visitaId` | Agregar, reprogramar y quitar visitas |
+
+### Escaneo de vinos
+
+Expo envía el código como texto. Express consulta por orden el catálogo y, si hay sesión, los vinos privados de esa persona con Prisma. Si SQLite no tiene coincidencias, Express consulta la [API de producto de Open Food Facts](https://openfoodfacts.github.io/documentation/docs/Product-Opener/v3/products/get-api-v3-product-code/) y prueba [Superprecios Claros con datos de SEPA](https://github.com/hysmarcos/superprecios-claros#3-usar-la-api) si falla o no ofrece datos de un vino. Ambas consultas son de lectura y funcionan sin API key. Cada proveedor tiene un límite de tres segundos por consulta en WineWay.
+
+La respuesta `200` trae `{ origen, vino }`. `CATALOGO` y `CAVA` contienen una ficha existente. `OPEN_FOOD_FACTS` y `SEPA` ofrecen el código y los datos disponibles para precargar el formulario en Expo. Recién al confirmar, `POST /cava/manual` valida los datos y Prisma guarda la ficha privada y la degustación en una transacción de SQLite. Si no hay coincidencia, la API devuelve `404`. Si no se pudo completar la búsqueda externa y no se obtuvo una ficha, devuelve `503 BUSQUEDA_EXTERNA_NO_DISPONIBLE`. En ambos casos Expo ofrece la carga manual.
+
+Para probar, ejecutar `npm run db:init` desde este repositorio con el backend y Expo actualizados. En [la hoja de prueba](./docs/codigos-de-prueba.html) hay etiquetas del catálogo y dos externas. También se pueden escribir los números en la app. `7790975198613` abre Chandon Extra Brut del catálogo, `7798039590342` precarga Trivento Reserve Malbec de Open Food Facts y `7798074865313` consulta el Salentein Reserva Malbec que figura en SEPA.
 
 Para iniciar sesión, `POST /auth/login` recibe `{ "identificador": "email o username", "password": "..." }`. Ambos identificadores ignoran mayúsculas; las respuestas de credenciales incorrectas son iguales.
 

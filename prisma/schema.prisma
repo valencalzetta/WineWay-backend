@@ -65,7 +65,7 @@ model Vino {
   nombre String
   descripcion String
   precioCentavos Int
-  codigoBarras String @unique
+  codigoBarras String? @unique
   tipo String
   perfil String?
   imagenUrl String?

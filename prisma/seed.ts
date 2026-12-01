@@ -23,8 +23,7 @@ const vino = z.object({
   nombre: texto,
   descripcion: z.string(),
   precioCentavos: dinero,
-  codigoBarras: id,
-  codigoDePrueba: z.boolean(),
+  codigoBarras: id.nullable(),
   tipo: texto,
   perfil: texto,
   imagenUrl: z.url().nullable().optional(),
@@ -78,7 +77,7 @@ export async function seed(db: DB) {
           });
         }
         for (const { cepas, ...vino } of vinos) {
-          const data = { ...vino, bodegaId: bodega.id };
+          const data = { ...vino, bodegaId: bodega.id, codigoDePrueba: false };
           await tx.vino.upsert({ where: { id: vino.id }, create: data, update: data });
           await tx.vinoCepa.deleteMany({ where: { vinoId: vino.id } });
           await tx.vinoCepa.createMany({

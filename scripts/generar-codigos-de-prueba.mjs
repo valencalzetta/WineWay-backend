@@ -1,4 +1,4 @@
-// Genera docs/codigos-de-prueba.html con el código de barras de cada vino del catálogo,
+// Genera docs/codigos-de-prueba.html con códigos de barras verificables,
 // para probar el escáner sin botellas reales. Uso: npm run codigos
 import { readFileSync, writeFileSync } from 'node:fs';
 import { URL } from 'node:url';
@@ -7,13 +7,15 @@ const catalogo = JSON.parse(readFileSync(new URL('../prisma/data/catalogo.json',
 const destino = new URL('../docs/codigos-de-prueba.html', import.meta.url);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const bodegas = catalogo.bodegas.filter((b) => b.activa && b.vinos.length);
+const bodegas = catalogo.bodegas
+  .map((b) => ({ ...b, vinos: b.vinos.filter((v) => v.codigoBarras) }))
+  .filter((b) => b.activa && b.vinos.length);
 const total = bodegas.reduce((n, b) => n + b.vinos.length, 0);
 
 const tarjeta = (v) => `
       <figure>
         <svg class="codigo" data-codigo="${esc(v.codigoBarras)}"></svg>
-        <figcaption><strong>${esc(v.nombre)}</strong>${v.codigoDePrueba ? '' : '<br><small>EAN real de la botella</small>'}</figcaption>
+        <figcaption><strong>${esc(v.nombre)}</strong></figcaption>
       </figure>`;
 
 const secciones = bodegas
@@ -53,15 +55,21 @@ const html = `<!doctype html>
 <body>
   <header>
     <h1>WineWay · Códigos de prueba del escáner</h1>
-    <p>${total} vinos del catálogo. Abrí <strong>Escanear</strong> en la app y apuntá la cámara a un código: tiene que aparecer ese vino.</p>
+    <p>${total} vinos con código verificado en el catálogo. En <strong>Escanear</strong> podés usar la cámara o escribir el número.</p>
     <p class="pantalla">Funciona desde la pantalla (con buen brillo) o impreso. Si no lee, acercá o alejá un poco el teléfono.</p>
-    <p>Los códigos con prefijo 200 son internos de prueba (no corresponden a botellas reales). Generado desde <code>prisma/data/catalogo.json</code> con <code>npm run codigos</code>.</p>
+    <p>Generado desde <code>prisma/data/catalogo.json</code> con <code>npm run codigos</code>.</p>
   </header>${secciones}
+  <section>
+    <h2>Vinos fuera del catálogo</h2>
+    <div class="grilla">${tarjeta({ nombre: 'Trivento Reserve Malbec · Open Food Facts', codigoBarras: '7798039590342' })}${tarjeta({ nombre: 'Salentein Reserva Malbec · SEPA', codigoBarras: '7798074865313' })}
+    </div>
+  </section>
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <script>
     document.querySelectorAll('svg.codigo').forEach((svg) => {
       const codigo = svg.dataset.codigo;
-      JsBarcode(svg, codigo, { format: /^\\d{13}$/.test(codigo) ? 'EAN13' : /^\\d{12}$/.test(codigo) ? 'UPC' : 'CODE128', height: 70, margin: 8, fontSize: 16 });
+      const formato = { 8: 'EAN8', 12: 'UPC', 13: 'EAN13' }[codigo.length] || 'CODE128';
+      JsBarcode(svg, codigo, { format: formato, height: 70, margin: 8, fontSize: 16 });
     });
   </script>
 </body>
