@@ -4,13 +4,15 @@ import type { DB } from '../prisma.js';
 import { exigirSesion } from './auth.js';
 import { incluirVino, incluirBodega, presentarBodega } from './catalogo.js';
 import { id, texto, dinero, encontrado, exigir } from '../utils/http.js';
+import { anioMaximoAnada } from '../utils/reglas.js';
 const atributosCava = z
   .object({
     anada: z
       .number()
       .int()
       .min(1)
-      .max(new Date().getFullYear() + 1)
+      // refine corre en cada pedido; .max(new Date()...) fijaba el tope una sola vez, al arrancar.
+      .refine((anada) => anada <= anioMaximoAnada(), 'La añada no puede ser posterior al año próximo.')
       .nullable()
       .optional(),
     valoracion: z.number().int().min(1).max(5).nullable().optional(),

@@ -105,7 +105,10 @@ async function guardarConUnicidad<T>(
   }
 }
 
-
+//es un middleware. 
+//Se ejecuta antes del handler de una ruta y decide si la petición puede continuar. 
+//Lo que hace: lee el header Authorization: Bearer <token>, busca la sesión por el hash del token, comprueba que no haya vencido y deja el usuarioId en req. 
+//Si algo falla, responde 401.
 export function exigirSesion(db: DB): RequestHandler {
   return async (req, _res, next) => {
     //Authorization: Bearer <64 caracteres hexadecimales>
@@ -119,7 +122,7 @@ export function exigirSesion(db: DB): RequestHandler {
   };
 }
 
-
+//Aca es donde se crea el Token de sesion y guarda su hash en la tabla Sesion. Devuelve el token en texto plano para que el cliente lo guarde; no se guarda en la base de datos
 async function crearSesion(db: Pick<DB, 'sesion'>, usuarioId: string) {
   const token = nuevoToken();
   const dias = Number(process.env.SESSION_DAYS ?? 7);

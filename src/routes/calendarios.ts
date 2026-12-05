@@ -19,8 +19,11 @@ const datosCalendario = z.object({
 export function rutasCalendarios(db: DB) {
   const r = Router();
   const almacen = crearAlmacenCalendarios();
+  //crea la url del calendario temporal y devuelve la clave aleatoria que permite acceder a ese calendario durante 10 minutos. La clave es aleatoria y expira en 10 minutos. Lo hace llamando a la segunda ruta GET /calendarios/:archivo que se define abajo. Esa ruta valida la clave y devuelve el contenido del calendario si es válido, o un error 404 si no lo es.
   r.post('/calendarios', exigirSesion(db), (req, res) => {
+    //valida que sea un .ics valido.
     const { contenido } = datosCalendario.parse(req.body);
+    //guarda el texto en el Map 
     const clave = almacen.guardar(req.usuarioId, contenido);
     //responder al frontend con un enlace construido usando esa clave momentanea. despues el frontend puede usar ese enlace para descargar el archivo de calendario. La clave es aleatoria y expira en 10 minutos. Lo hace llamando a la segunda ruta GET /calendarios/:archivo que se define abajo. Esa ruta valida la clave y devuelve el contenido del calendario si es válido, o un error 404 si no lo es.
     res.set('Cache-Control', 'no-store').status(201).json({ path: `/calendarios/${clave}.ics` });

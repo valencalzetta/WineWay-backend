@@ -13,6 +13,7 @@ import {
   type BodegaPlan,
 } from '../utils/planificador.js';
 import {
+  diaSemana,
   fechaLocal,
   minutosLocales,
   horarioAdmite,
@@ -97,7 +98,7 @@ async function prepararVisita(tx: Tx, datos: z.infer<typeof datosVisita>) {
   exigir(experiencia.activa && experiencia.bodega.activa, 'La experiencia o bodega está inactiva.');
   const inicio = new Date(datos.inicio);
   const local = fechaLocal(inicio);
-  const dia = new Date(`${local}T12:00:00Z`).getUTCDay() || 7;
+  const dia = diaSemana(local);
   exigir(
     experiencia.horarios.some(
       (h) => h.dia === dia && horarioAdmite(h, minutosLocales(inicio), experiencia.duracionMin),

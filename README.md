@@ -24,16 +24,6 @@ npm start
 
 No hay usuarios precargados: crear una cuenta en la pantalla de registro. Se puede explorar el catálogo sin iniciar sesión.
 
-## Ver tablas y registros
-
-```bash
-npm run db:studio
-```
-
-Abrir `http://localhost:5555` y elegir una tabla para ver sus columnas y registros. Recargar la vista después de guardar datos desde la app. `Usuario`, `VinoEnCava`, `Ruta` y `Visita` muestran los datos personales persistidos; el catálogo precargado está en `Bodega`, `Experiencia`, `HorarioExperiencia`, `Vino` y `Cepa`.
-
-La estructura y relaciones están definidas en `prisma/schema.prisma`. Los datos reales viven en `wineway.db`. La configuración convierte su ruta a URL absoluta para que Studio use ese mismo archivo.
-
 ## Base y catálogo
 
 - `prisma/schema.prisma`: entidades y relaciones; `prisma/migrations/`: estructura e integridad.
