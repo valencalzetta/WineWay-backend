@@ -38,20 +38,33 @@ export const incluirVino = {
 } satisfies Prisma.VinoInclude;
 export function rutasCatalogo(db: DB) {
   const r = Router();
+  // Opciones de los filtros: no hay tablas de zonas ni de tipos, así que se obtienen de los
+  // valores distintos que ya existen. La base los devuelve sin repetidos (GROUP BY / DISTINCT)
+  // en vez de mandarle a Express una fila por bodega o por vino para deduplicar en JS.
+  // (findMany con distinct no sirve: en SQLite Prisma trae todas las filas y deduplica en memoria).
   r.get('/catalogo/filtros', async (_req, res) => {
-    const bodegas = await db.bodega.findMany({
-      where: { activa: true },
-      select: { zona: true, tipo: true, caracteristicas: true },
-    });
-    const vinos = await db.vino.findMany({ select: { tipo: true, perfil: true } });
+    const activas = { activa: true };
+    const [zonas, tiposBodega, caracteristicas, tiposVino, perfilesVino, cepas, tiposExperiencia] =
+      await Promise.all([
+        db.bodega.groupBy({ by: ['zona'], where: activas, orderBy: { zona: 'asc' } }),
+        db.bodega.groupBy({ by: ['tipo'], where: activas, orderBy: { tipo: 'asc' } }),
+        // caracteristicas es un array Json: json_each lo abre en filas para el DISTINCT.
+        db.$queryRaw<{ valor: string }[]>`
+          SELECT DISTINCT json_each.value AS valor FROM Bodega, json_each(Bodega.caracteristicas)
+          WHERE Bodega.activa = 1 ORDER BY valor`,
+        db.vino.groupBy({ by: ['tipo'], orderBy: { tipo: 'asc' } }),
+        db.vino.groupBy({ by: ['perfil'], where: { perfil: { not: null } }, orderBy: { perfil: 'asc' } }),
+        db.cepa.findMany({ orderBy: { nombre: 'asc' } }),
+        db.tipoExperiencia.findMany({ orderBy: { nombre: 'asc' } }),
+      ]);
     res.json({
-      zonas: [...new Set(bodegas.map((b) => b.zona))].sort(),
-      tiposBodega: [...new Set(bodegas.map((b) => b.tipo))],
-      caracteristicas: [...new Set(bodegas.flatMap((b) => b.caracteristicas as string[]))],
-      tiposVino: [...new Set(vinos.map((v) => v.tipo))],
-      perfilesVino: [...new Set(vinos.map((v) => v.perfil).filter(Boolean))],
-      cepas: await db.cepa.findMany({ orderBy: { nombre: 'asc' } }),
-      tiposExperiencia: await db.tipoExperiencia.findMany({ orderBy: { nombre: 'asc' } }),
+      zonas: zonas.map((z) => z.zona),
+      tiposBodega: tiposBodega.map((t) => t.tipo),
+      caracteristicas: caracteristicas.map((c) => c.valor),
+      tiposVino: tiposVino.map((t) => t.tipo),
+      perfilesVino: perfilesVino.map((p) => p.perfil),
+      cepas,
+      tiposExperiencia,
     });
   });
   r.get('/bodegas', async (req, res) => {

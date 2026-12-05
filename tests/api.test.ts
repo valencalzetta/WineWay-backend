@@ -253,6 +253,35 @@ test('la búsqueda también encuentra por zona', async () => {
   const r = (await request(app).get('/api/bodegas?busqueda=Valle%20de%20Uco').expect(200)).body;
   assert.equal(r.total, await db.bodega.count({ where: { activa: true, zona: 'Valle de Uco' } }));
 });
+test('las opciones de filtros salen sin repetidos de la base, sin traer bodegas ni vinos enteros', async () => {
+  // Anota cada operación de Prisma que ejecuta el endpoint.
+  const operaciones: string[] = [];
+  const espiada = db.$extends({
+    query: {
+      $allModels: {
+        async $allOperations({ model, operation, args, query }) {
+          operaciones.push(`${model}.${operation}`);
+          return query(args);
+        },
+      },
+    },
+  }) as unknown as typeof db;
+  const r = (await request(crearApp(espiada)).get('/api/catalogo/filtros').expect(200)).body;
+  // findMany de Bodega o Vino traería una fila por bodega o por vino para deduplicar en JS.
+  assert.ok(!operaciones.includes('Bodega.findMany'), operaciones.join(', '));
+  assert.ok(!operaciones.includes('Vino.findMany'), operaciones.join(', '));
+
+  // Mismo contenido que antes: valores distintos de las bodegas activas y de los vinos.
+  const bodegas = await db.bodega.findMany({ where: { activa: true } });
+  const vinos = await db.vino.findMany();
+  const distintos = (valores: (string | null)[]) =>
+    [...new Set(valores.filter((v): v is string => v !== null))].sort();
+  assert.deepEqual(r.zonas, distintos(bodegas.map((b) => b.zona)));
+  assert.deepEqual(r.tiposBodega, distintos(bodegas.map((b) => b.tipo)));
+  assert.deepEqual(r.caracteristicas, distintos(bodegas.flatMap((b) => b.caracteristicas as string[])));
+  assert.deepEqual(r.tiposVino, distintos(vinos.map((v) => v.tipo)));
+  assert.deepEqual(r.perfilesVino, distintos(vinos.map((v) => v.perfil)));
+});
 test('código textual exacto y desconocido inequívoco', async () => {
   const vino = await db.vino.findFirstOrThrow();
   assert.equal(
