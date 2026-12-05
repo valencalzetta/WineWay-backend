@@ -25,15 +25,16 @@ export function crearApp(db: DB) {
         ),
     }),
   );
-  app.use(express.json({ limit: '100kb' }));
+  app.use(express.json({ limit: '100kb' })); //Middleware, Agarra el JSON que se recibe por HTTP y lo convierte en req.body
   app.get('/api/health', (_req, res) => res.json({ ok: true }));
   app.use('/api', rutasAuth(db), rutasCatalogo(db), rutasPersonales(db));
-  app.use('/api/rutas', rutasItinerarios(db));
+  app.use('/api/rutas', rutasItinerarios(db)); //Enruta a rutas.ts
   app.use('/api', rutasCalendarios(db));
   app.use((_req, res) =>
     res.status(404).json({ error: { codigo: 'NO_ENCONTRADO', mensaje: 'Endpoint inexistente.' } }),
   );
   const errores: ErrorRequestHandler = (err, _req, res, _next) => {
+    //falla validacion de datos de Zod
     if (err instanceof ZodError) {
       const campos: Record<string, string> = {};
       for (const issue of err.issues) {
@@ -49,6 +50,8 @@ export function crearApp(db: DB) {
       });
       return;
     }
+
+    //error de tipo ErrorHTTP, que es un error personalizado segun el error --> ejemplo: token invalido, usuario no encontrado, etc.
     if (err instanceof ErrorHTTP) {
       res
         .status(err.status)
@@ -56,16 +59,22 @@ export function crearApp(db: DB) {
       return;
     }
     const codigo = err?.code;
+
+    //viola las reglas definidas en schema de la base de datos, por ejemplo, un campo unico ya existe en la base de datos.
     if (codigo === 'P2002') {
       res.status(409).json({ error: { codigo: 'DUPLICADO', mensaje: 'El registro ya existe.' } });
       return;
     }
+  
+    //prisma no encuentra un registro para completar la operacion, por ejemplo, un delete o update de un registro que no existe.
     if (codigo === 'P2025') {
       res
         .status(404)
         .json({ error: { codigo: 'NO_ENCONTRADO', mensaje: 'No se encontró el registro.' } });
       return;
     }
+
+    //no se respeta FK o constraint de la base de datos, por ejemplo, se intenta borrar un registro que tiene registros relacionados.
     if (codigo === 'P2003' || codigo === 'P2004') {
       res.status(400).json({
         error: {
@@ -75,6 +84,8 @@ export function crearApp(db: DB) {
       });
       return;
     }
+
+    //falla la transaccion
     if (codigo === 'P2034' || codigo === 'P1008') {
       res.status(409).json({
         error: {

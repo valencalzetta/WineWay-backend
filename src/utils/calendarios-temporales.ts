@@ -6,6 +6,7 @@ const MAX_POR_USUARIO = 3;
 
 /** Copias efímeras para abrir en el navegador; no son calendarios por suscripción. */
 export function crearAlmacenCalendarios(reloj = Date.now) {
+  //se guarda en RAM del servidor, dentro de un Map de Javascript.
   const archivos = new Map<string, { usuarioId: string; contenido: string; venceEn: number }>();
   const limpiar = () => {
     for (const [clave, archivo] of archivos) {

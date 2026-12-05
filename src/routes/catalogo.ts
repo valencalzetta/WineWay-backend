@@ -42,20 +42,33 @@ export function rutasCatalogo(db: DB) {
   const r = Router();
   const vinoPorCodigo = (variantes: string[]) =>
     db.vino.findFirst({ where: { codigoBarras: { in: variantes } }, include: incluirVino });
+  // Opciones de los filtros: no hay tablas de zonas ni de tipos, así que se obtienen de los
+  // valores distintos que ya existen. La base los devuelve sin repetidos (GROUP BY / DISTINCT)
+  // en vez de mandarle a Express una fila por bodega o por vino para deduplicar en JS.
+  // (findMany con distinct no sirve: en SQLite Prisma trae todas las filas y deduplica en memoria).
   r.get('/catalogo/filtros', async (_req, res) => {
-    const bodegas = await db.bodega.findMany({
-      where: { activa: true },
-      select: { zona: true, tipo: true, caracteristicas: true },
-    });
-    const vinos = await db.vino.findMany({ select: { tipo: true, perfil: true } });
+    const activas = { activa: true };
+    const [zonas, tiposBodega, caracteristicas, tiposVino, perfilesVino, cepas, tiposExperiencia] =
+      await Promise.all([
+        db.bodega.groupBy({ by: ['zona'], where: activas, orderBy: { zona: 'asc' } }),
+        db.bodega.groupBy({ by: ['tipo'], where: activas, orderBy: { tipo: 'asc' } }),
+        // caracteristicas es un array Json: json_each lo abre en filas para el DISTINCT.
+        db.$queryRaw<{ valor: string }[]>`
+          SELECT DISTINCT json_each.value AS valor FROM Bodega, json_each(Bodega.caracteristicas)
+          WHERE Bodega.activa = 1 ORDER BY valor`,
+        db.vino.groupBy({ by: ['tipo'], orderBy: { tipo: 'asc' } }),
+        db.vino.groupBy({ by: ['perfil'], where: { perfil: { not: null } }, orderBy: { perfil: 'asc' } }),
+        db.cepa.findMany({ orderBy: { nombre: 'asc' } }),
+        db.tipoExperiencia.findMany({ orderBy: { nombre: 'asc' } }),
+      ]);
     res.json({
-      zonas: [...new Set(bodegas.map((b) => b.zona))].sort(),
-      tiposBodega: [...new Set(bodegas.map((b) => b.tipo))],
-      caracteristicas: [...new Set(bodegas.flatMap((b) => b.caracteristicas as string[]))],
-      tiposVino: [...new Set(vinos.map((v) => v.tipo))],
-      perfilesVino: [...new Set(vinos.map((v) => v.perfil).filter(Boolean))],
-      cepas: await db.cepa.findMany({ orderBy: { nombre: 'asc' } }),
-      tiposExperiencia: await db.tipoExperiencia.findMany({ orderBy: { nombre: 'asc' } }),
+      zonas: zonas.map((z) => z.zona),
+      tiposBodega: tiposBodega.map((t) => t.tipo),
+      caracteristicas: caracteristicas.map((c) => c.valor),
+      tiposVino: tiposVino.map((t) => t.tipo),
+      perfilesVino: perfilesVino.map((p) => p.perfil),
+      cepas,
+      tiposExperiencia,
     });
   });
   r.get('/bodegas', async (req, res) => {
@@ -73,6 +86,7 @@ export function rutasCatalogo(db: DB) {
         cepa: z.string().optional(),
         perfil: z.string().optional(),
         caracteristica: z.string().optional(),
+        recomendada: z.enum(['true', 'false']).optional(),
         precioMin: z.coerce.number().nonnegative().optional(),
         precioMax: z.coerce.number().nonnegative().optional(),
         ratingMin: z.coerce.number().min(0).max(5).optional(),
@@ -96,9 +110,26 @@ export function rutasCatalogo(db: DB) {
       .parse(req.query);
 
     // where: objeto con las condiciones que Prisma aplicará al consultar la base.
+    // Todos los filtros van acá para que SQLite filtre ANTES de paginar: si filtráramos
+    // después en JS, cada página traería filas de más y el total no sería real.
     const where: Prisma.BodegaWhereInput = { activa: true, zona: q.zona, tipo: q.tipo };
+    const condiciones: Prisma.BodegaWhereInput[] = [];
+    if (q.recomendada) where.recomendada = q.recomendada === 'true';
+    if (q.ratingMin !== undefined) where.ratingDemostracion = { gte: q.ratingMin };
+    // caracteristicas es un array Json y Prisma no puede buscar dentro de un array en SQLite.
+    // json_each() de SQLite abre el array en filas y se compara cada valor exacto.
+    if (q.caracteristica) {
+      const conCaracteristica = await db.$queryRaw<{ id: string }[]>`
+        SELECT DISTINCT Bodega.id FROM Bodega, json_each(Bodega.caracteristicas)
+        WHERE json_each.value = ${q.caracteristica}`;
+      condiciones.push({ id: { in: conCaracteristica.map((b) => b.id) } });
+    }
     if (q.busqueda)
-      where.OR = [{ nombre: { contains: q.busqueda } }, { localidad: { contains: q.busqueda } }];
+      where.OR = [
+        { nombre: { contains: q.busqueda } },
+        { localidad: { contains: q.busqueda } },
+        { zona: { contains: q.busqueda } },
+      ];
     if (q.tipoExperiencia || q.gastronomia)
       where.experiencias = {
         some: {
@@ -115,28 +146,48 @@ export function rutasCatalogo(db: DB) {
           ...(q.cepa ? { cepas: { some: { cepaId: q.cepa } } } : {}),
         },
       };
-    const todos = (
-      await db.bodega.findMany({ where, include: incluirBodega, orderBy: { nombre: 'asc' } })
-    )
-     .map((b) => ({
+    // El precio de una bodega es el promedio de sus experiencias activas: no es una columna,
+    // así que lo calcula la base con una agregación (GROUP BY + HAVING) y devuelve los ids.
+    if (q.precioMin !== undefined || q.precioMax !== undefined) {
+      const grupos = await db.experiencia.groupBy({
+        by: ['bodegaId'],
+        where: { activa: true },
+        having: { precioCentavos: { _avg: { gte: q.precioMin, lte: q.precioMax } } },
+      });
+      condiciones.push({ id: { in: grupos.map((g) => g.bodegaId) } });
+    }
+    // Distancia con Pitágoras: Prisma no permite operar columnas en el where, así que va una
+    // consulta SQL parametrizada (los ${} viajan como parámetros, no se pegan al texto).
+    if (q.distanciaMaxKm !== undefined) {
+      const { kmLat, kmLng } = kmPorGrado(q.lat!);
+      const cercanas = await db.$queryRaw<{ id: string }[]>`
+        SELECT id FROM Bodega
+        WHERE ((latitud - ${q.lat}) * ${kmLat}) * ((latitud - ${q.lat}) * ${kmLat})
+            + ((longitud - ${q.lng}) * ${kmLng}) * ((longitud - ${q.lng}) * ${kmLng})
+            <= ${q.distanciaMaxKm * q.distanciaMaxKm}`;
+      condiciones.push({ id: { in: cercanas.map((b) => b.id) } });
+    }
+    if (condiciones.length) where.AND = condiciones;
+
+    // Paginación real: la base devuelve sólo la página pedida (skip/take = OFFSET/LIMIT) y
+    // cuenta el total con el mismo where. El id desempata nombres iguales para que el orden
+    // sea estable y ninguna bodega se repita ni se saltee entre páginas.
+    const [pagina, total] = await Promise.all([
+      db.bodega.findMany({
+        where,
+        include: incluirBodega,
+        orderBy: [{ nombre: 'asc' }, { id: 'asc' }],
+        skip: (q.pagina - 1) * q.limite,
+        take: q.limite,
+      }),
+      db.bodega.count({ where }),
+    ]);
+    res.json({
+      items: pagina.map((b) => ({
         ...presentarBodega(b),
         distanciaKm: q.lat === undefined ? null : distancia(q.lat, q.lng!, b.latitud, b.longitud),
-      }))
-      .filter(
-        (b) =>
-          (q.caracteristica === undefined ||
-            (b.caracteristicas as string[]).includes(q.caracteristica)) &&
-          (q.precioMin === undefined ||
-            (b.precioPromedioCentavos !== null && b.precioPromedioCentavos >= q.precioMin)) &&
-          (q.precioMax === undefined ||
-            (b.precioPromedioCentavos !== null && b.precioPromedioCentavos <= q.precioMax)) &&
-          (q.ratingMin === undefined || (b.rating !== null && b.rating >= q.ratingMin)) &&
-          (q.distanciaMaxKm === undefined ||
-            (b.distanciaKm !== null && b.distanciaKm <= q.distanciaMaxKm)),
-      );
-    res.json({
-      items: todos.slice((q.pagina - 1) * q.limite, q.pagina * q.limite),
-      total: todos.length,
+      })),
+      total,
       pagina: q.pagina,
       limite: q.limite,
     });
@@ -193,10 +244,15 @@ export function rutasCatalogo(db: DB) {
   );
   return r;
 }
+// Cuántos km mide un grado cerca de la latitud de referencia. Un grado de latitud mide
+// siempre ~111 km; uno de longitud se achica hacia los polos (por eso el coseno). En
+// distancias cortas como las de Mendoza la Tierra se puede tratar como un plano.
+function kmPorGrado(lat: number) {
+  const kmLat = 111.32;
+  return { kmLat, kmLng: kmLat * Math.cos((lat * Math.PI) / 180) };
+}
+// Pitágoras sobre los catetos pasados a km. La misma fórmula que usa el filtro SQL.
 function distancia(lat: number, lng: number, a: number, b: number) {
-  const rad = (v: number) => (v * Math.PI) / 180;
-  const h =
-    Math.sin(rad(a - lat) / 2) ** 2 +
-    Math.cos(rad(lat)) * Math.cos(rad(a)) * Math.sin(rad(b - lng) / 2) ** 2;
-  return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(Math.max(0, 1 - h)));
+  const { kmLat, kmLng } = kmPorGrado(lat);
+  return Math.hypot((a - lat) * kmLat, (b - lng) * kmLng);
 }

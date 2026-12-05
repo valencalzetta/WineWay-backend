@@ -177,7 +177,7 @@ export function generarItinerario(bodegas: BodegaPlan[], p: ParametrosPlan) {
   const agendas = estado.agendas.map(horario.distribuir);
   const visitas: VisitaPlan[] = agendas.flatMap((a, dia) => a.elecciones.map((e, i) => ({
     experienciaId: e.experiencia.id,
-    inicio: new Date(horario.inicio + dia * 86400000 + a.minutos[i] * 60000).toISOString(),
+    inicio: horario.instante(dia, a.minutos[i]).toISOString(),
     trasladoMin: i ? trasladoEstimadoMin(a.elecciones[i - 1].bodega, e.bodega) : null,
   })));
   const noIncluidas: Exclusion[] = candidatas.filter((c) => !incluye(estado, c.bodega.id) && prioridad(c.bodega) < 2).map((c) => {

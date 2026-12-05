@@ -158,6 +158,128 @@ test('filtros incompatibles y distancia sin coordenadas se rechazan', async () =
   await request(app).get('/api/bodegas?precioMin=100&precioMax=50').expect(400);
   await request(app).get('/api/bodegas?distanciaMaxKm=10').expect(400);
 });
+// Recorre todas las páginas de una consulta para comparar contra la base sin paginar.
+async function todasLasPaginas(query: string) {
+  const items: { id: string }[] = [];
+  for (let pagina = 1; ; pagina++) {
+    const r = await request(app).get(`/api/bodegas?${query}&limite=10&pagina=${pagina}`).expect(200);
+    items.push(...r.body.items);
+    if (!r.body.items.length || items.length >= r.body.total) return { items, total: r.body.total };
+  }
+}
+test('la paginación la hace la base: páginas sin repetir, orden estable y total real', async () => {
+  const activas = await db.bodega.count({ where: { activa: true } });
+  const p1 = (await request(app).get('/api/bodegas?limite=10&pagina=1').expect(200)).body;
+  const p2 = (await request(app).get('/api/bodegas?limite=10&pagina=2').expect(200)).body;
+  assert.equal(p1.items.length, 10);
+  assert.equal(p1.total, activas);
+  const ids1 = new Set(p1.items.map((b: { id: string }) => b.id));
+  assert.ok(p2.items.every((b: { id: string }) => !ids1.has(b.id)));
+  const { items } = await todasLasPaginas('');
+  assert.equal(new Set(items.map((b) => b.id)).size, activas);
+});
+test('rating, característica y recomendada se filtran antes de paginar', async () => {
+  const r = (await request(app).get('/api/bodegas?ratingMin=4.5&limite=1').expect(200)).body;
+  assert.equal(r.total, await db.bodega.count({ where: { activa: true, ratingDemostracion: { gte: 4.5 } } }));
+  assert.ok(r.items.every((b: { rating: number }) => b.rating >= 4.5));
+  const conPaisajes = (await db.bodega.findMany({ where: { activa: true } })).filter((b) =>
+    (b.caracteristicas as string[]).includes('Paisajes'),
+  ).length;
+  const c = (await request(app).get('/api/bodegas?caracteristica=Paisajes&limite=1').expect(200)).body;
+  assert.equal(c.total, conPaisajes);
+  const rec = (await request(app).get('/api/bodegas?recomendada=true').expect(200)).body;
+  assert.equal(rec.total, await db.bodega.count({ where: { activa: true, recomendada: true } }));
+  assert.ok(rec.items.every((b: { recomendada: boolean }) => b.recomendada));
+});
+test('el precio promedio se filtra en la base y el total cuenta sólo las que cumplen', async () => {
+  const { items: todas } = await todasLasPaginas('');
+  const precios = (todas as unknown as { precioPromedioCentavos: number | null }[])
+    .map((b) => b.precioPromedioCentavos)
+    .filter((p): p is number => p !== null)
+    .sort((a, b) => a - b);
+  const tope = precios[Math.floor(precios.length / 2)];
+  const r = (await request(app).get(`/api/bodegas?precioMax=${tope}&limite=1`).expect(200)).body;
+  assert.equal(r.items.length, 1);
+  assert.equal(r.total, precios.filter((p) => p <= tope).length);
+  const { items } = await todasLasPaginas(`precioMin=${tope}`);
+  assert.ok(
+    (items as unknown as { precioPromedioCentavos: number | null }[]).every(
+      (b) => b.precioPromedioCentavos !== null && b.precioPromedioCentavos >= tope,
+    ),
+  );
+});
+test('la distancia se filtra en la base con Pitágoras', async () => {
+  // Centro de Mendoza.
+  const punto = 'lat=-32.8895&lng=-68.8458';
+  const { items } = await todasLasPaginas(`${punto}&distanciaMaxKm=25`);
+  const cercanas = items as unknown as { distanciaKm: number }[];
+  assert.ok(cercanas.length > 0);
+  assert.ok(cercanas.every((b) => b.distanciaKm <= 25));
+  const { total: todas } = await todasLasPaginas(punto);
+  assert.ok(cercanas.length < todas);
+});
+test('Express recibe de la base sólo las filas de la página, con todos los filtros', async () => {
+  // Intercepta cada bodega.findMany y anota cuántas filas devolvió SQLite.
+  const filas: number[] = [];
+  const espiada = db.$extends({
+    query: {
+      bodega: {
+        async findMany({ args, query }) {
+          const resultado = await query(args);
+          filas.push(resultado.length);
+          return resultado;
+        },
+      },
+    },
+  }) as unknown as typeof db;
+  const appEspiada = crearApp(espiada);
+  const consultas = [
+    'limite=2',
+    'limite=2&ratingMin=3',
+    'limite=2&caracteristica=Paisajes',
+    'limite=2&precioMax=99999999',
+    'limite=2&lat=-32.8895&lng=-68.8458&distanciaMaxKm=200',
+  ];
+  for (const q of consultas) {
+    filas.length = 0;
+    const r = (await request(appEspiada).get(`/api/bodegas?${q}`).expect(200)).body;
+    assert.equal(r.items.length, 2, q);
+    assert.deepEqual(filas, [2], q);
+  }
+});
+test('la búsqueda también encuentra por zona', async () => {
+  const r = (await request(app).get('/api/bodegas?busqueda=Valle%20de%20Uco').expect(200)).body;
+  assert.equal(r.total, await db.bodega.count({ where: { activa: true, zona: 'Valle de Uco' } }));
+});
+test('las opciones de filtros salen sin repetidos de la base, sin traer bodegas ni vinos enteros', async () => {
+  // Anota cada operación de Prisma que ejecuta el endpoint.
+  const operaciones: string[] = [];
+  const espiada = db.$extends({
+    query: {
+      $allModels: {
+        async $allOperations({ model, operation, args, query }) {
+          operaciones.push(`${model}.${operation}`);
+          return query(args);
+        },
+      },
+    },
+  }) as unknown as typeof db;
+  const r = (await request(crearApp(espiada)).get('/api/catalogo/filtros').expect(200)).body;
+  // findMany de Bodega o Vino traería una fila por bodega o por vino para deduplicar en JS.
+  assert.ok(!operaciones.includes('Bodega.findMany'), operaciones.join(', '));
+  assert.ok(!operaciones.includes('Vino.findMany'), operaciones.join(', '));
+
+  // Mismo contenido que antes: valores distintos de las bodegas activas y de los vinos.
+  const bodegas = await db.bodega.findMany({ where: { activa: true } });
+  const vinos = await db.vino.findMany();
+  const distintos = (valores: (string | null)[]) =>
+    [...new Set(valores.filter((v): v is string => v !== null))].sort();
+  assert.deepEqual(r.zonas, distintos(bodegas.map((b) => b.zona)));
+  assert.deepEqual(r.tiposBodega, distintos(bodegas.map((b) => b.tipo)));
+  assert.deepEqual(r.caracteristicas, distintos(bodegas.flatMap((b) => b.caracteristicas as string[])));
+  assert.deepEqual(r.tiposVino, distintos(vinos.map((v) => v.tipo)));
+  assert.deepEqual(r.perfilesVino, distintos(vinos.map((v) => v.perfil)));
+});
 test('código textual exacto y desconocido inequívoco', async () => {
   const vino = await db.vino.findUniqueOrThrow({ where: { id: 'zuccardi-serie-a-malbec' } });
   assert.equal(
@@ -415,6 +537,19 @@ test('cava permite repetidos y atributos vacíos; XOR y propiedad también en SQ
   await assert.rejects(
     db.vinoEnCava.create({ data: { usuarioId: otro.id, vinoManualId: manual.id } }),
   );
+});
+test('la añada máxima se calcula en cada pedido, no al arrancar el servidor', async (t) => {
+  const vino = await db.vino.findFirstOrThrow();
+  // Simula que el servidor sigue encendido años después de arrancar.
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2040-06-01T15:00:00Z') });
+  const sesion = await request(app)
+    .post('/api/auth/login')
+    .send({ identificador: registro.email, password: registro.password })
+    .expect(200);
+  const conSesion = { Authorization: `Bearer ${sesion.body.token}` };
+  await request(app).post('/api/cava').set(conSesion).send({ vinoId: vino.id, anada: 2041 }).expect(201);
+  await request(app).post('/api/cava').set(conSesion).send({ vinoId: vino.id, anada: 2042 }).expect(400);
+  await db.vinoEnCava.deleteMany({ where: { usuarioId, anada: 2041 } });
 });
 test('carga manual atómica y privada; editar/deletar cava respeta propietario', async () => {
   const antes = await db.vinoFueraDeCatalogo.count();

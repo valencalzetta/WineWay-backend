@@ -1,3 +1,4 @@
+import { diaSemana, instanteLocal, sumarDias } from './reglas.js';
 import { ALMUERZO_INICIO_ANTES_DE_MIN, MARGEN_DESCANSO_MIN, esAlmuerzo, type Agenda, type BodegaPlan, type Eleccion, type ExperienciaPlan, type ParametrosPlan } from './planificador-tipos.js';
 
 export function distanciaKm(a: Pick<BodegaPlan, 'latitud' | 'longitud'>, b: Pick<BodegaPlan, 'latitud' | 'longitud'>): number {
@@ -14,8 +15,10 @@ export function trasladoEstimadoMin(a: Pick<BodegaPlan, 'latitud' | 'longitud'>,
 export function crearPlanificadorHorario(p: ParametrosPlan) {
   const desde = p.desdeMin ?? 600;
   const hasta = p.hastaMin ?? 1080;
-  const inicio = Date.parse(`${p.fechaInicio}T00:00:00-03:00`);
-  const diasSemana = Array.from({ length: p.cantidadDias }, (_, d) => new Date(inicio + d * 86400000).getUTCDay() || 7);
+  const fechas = Array.from({ length: p.cantidadDias }, (_, d) => sumarDias(p.fechaInicio, d));
+  const diasSemana = fechas.map(diaSemana);
+  /** Instante UTC de una visita: día de la ruta + minutos del reloj de Mendoza (ZONA_HORARIA). */
+  const instante = (dia: number, minutos: number) => instanteLocal(fechas[dia], minutos);
   const cache = new Map<string, { desde: number; hasta: number }[]>();
 
   function ventanas(e: ExperienciaPlan, dia: number, pausa = false) {
@@ -72,5 +75,5 @@ export function crearPlanificadorHorario(p: ParametrosPlan) {
     }
     return { elecciones: a.elecciones, minutos: horario(a.elecciones, dia, menor)! };
   }
-  return { inicio, diasSemana, ventanas, horario, distribuir };
+  return { instante, diasSemana, ventanas, horario, distribuir };
 }
