@@ -1,8 +1,12 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { crearPrisma, type DB } from '../src/prisma.js';
 import { z } from 'zod';
 import { dinero, texto, id } from '../src/utils/http.js';
+import { CARPETA_IMAGENES, RUTA_IMAGENES } from '../src/utils/imagenes.js';
+//las imagenes ya no son links a internet: es la ruta del archivo guardado en public/imagenes
+const imagen = z.string().regex(/^\/api\/imagenes\/(bodegas|vinos)\/[a-z0-9-]+\.jpg$/);
 const horario = z.object({
   dia: z.number().int().min(1).max(7),
   tipo: z.enum(['FIJO', 'FLEXIBLE']),
@@ -27,7 +31,7 @@ const vino = z.object({
   codigoDePrueba: z.boolean(),
   tipo: texto,
   perfil: texto,
-  imagenUrl: z.url().nullable().optional(),
+  imagenUrl: imagen.nullable().optional(),
   cepas: z.array(z.object({ cepaId: id, porcentaje: z.number().int().min(1).max(100).nullable() })).min(1),
 });
 const catalogo = z.object({
@@ -47,7 +51,7 @@ const catalogo = z.object({
       sitioWeb: z.string(),
       tipo: texto,
       caracteristicas: z.array(texto),
-      fotos: z.array(z.url()),
+      fotos: z.array(imagen),
       ratingDemostracion: z.number().min(0).max(5).nullable(),
       recomendada: z.boolean(),
       activa: z.boolean(),
@@ -56,11 +60,25 @@ const catalogo = z.object({
     }),
   ),
 });
+//antes de tocar la base se fija que cada imagen exista en el servidor, asi la base nunca apunta a un archivo que no esta
+type ConImagenes = { id: string; fotos: string[]; vinos: { id: string; imagenUrl?: string | null }[] };
+export function comprobarImagenes(bodegas: ConImagenes[]) {
+  const imagenes = bodegas.flatMap((b) => [
+    ...b.fotos.map((ruta) => ({ ruta, de: b.id })),
+    ...b.vinos.flatMap((v) => (v.imagenUrl ? [{ ruta: v.imagenUrl, de: v.id }] : [])),
+  ]);
+  for (const { ruta, de } of imagenes) {
+    const archivo = ruta.slice(RUTA_IMAGENES.length + 1);
+    if (!existsSync(join(CARPETA_IMAGENES, archivo)))
+      throw new Error(`Falta la imagen public/imagenes/${archivo} (${de})`);
+  }
+}
 /** El archivo de datos es la única fuente del catálogo precargado. No crea usuarios ficticios. */
 export async function seed(db: DB) {
   const datos = catalogo.parse(
     JSON.parse(readFileSync(new URL('./data/catalogo.json', import.meta.url), 'utf8')),
   );
+  comprobarImagenes(datos.bodegas);
   await db.$transaction(
     async (tx) => {
       for (const tipo of datos.tiposExperiencia)

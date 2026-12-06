@@ -28,7 +28,8 @@ No hay usuarios precargados: crear una cuenta en la pantalla de registro. Se pue
 
 - `prisma/schema.prisma`: entidades y relaciones; `prisma/migrations/`: estructura e integridad.
 - `prisma/data/catalogo.json`: bodegas, experiencias, horarios, vinos, cepas, tipos y ratings **de demostración**. Los precios de ANAIA, Alpamanta y Pulenta Estate son estimaciones porque sus sitios no publican tarifas actuales. Alpamanta publica los horarios de cada experiencia; los días de lunes a sábado se verificaron en las guías de Turismo de Luján de Cuyo y Caminos del Vino. Para picnic, naturaleza, arte y bienestar, la duración es una estimación de demostración y está señalada. Los códigos de barras con prefijo `200` son internos de prueba (rango GS1 reservado para uso interno): se pueden escanear con `docs/codigos-de-prueba.html`. Para reconocer botellas reales, reemplazarlos por el EAN impreso en cada botella y poner `codigoDePrueba: false`. Una coincidencia desconocida ofrece carga manual privada.
-- `prisma/seed.ts`: valida ese archivo y lo importa con Prisma, dentro de una transacción. Exige al menos una cepa por vino. Repetir `db:seed` actualiza el catálogo desde el archivo; no borra datos de usuarios. Los registros que se retiran se marcan inactivos en el archivo.
+- `public/imagenes/{bodegas,vinos}/<id>.jpg`: fotos del catálogo guardadas en el servidor (JPEG de 1200 px como máximo). La base guarda sólo la ruta relativa (`/api/imagenes/vinos/<id>.jpg`) y la API devuelve la URL completa con el host del pedido, así que cambiar de IP sólo requiere tocar `EXPO_PUBLIC_API_URL` en la app. `prisma/data/imagenes-fuentes.json` registra de dónde salió cada foto (no se carga en la base).
+- `prisma/seed.ts`: valida ese archivo y lo importa con Prisma, dentro de una transacción. Exige al menos una cepa por vino y corta la carga si falta el archivo de alguna imagen. Repetir `db:seed` actualiza el catálogo desde el archivo; no borra datos de usuarios. Los registros que se retiran se marcan inactivos en el archivo.
 - `db:init`: aplica migraciones, genera cliente y carga catálogo. No usar `db push`: omitiría las restricciones SQL personalizadas.
 - Para actualizar una SQLite existente con cambios de catálogo, primero traer la versión nueva del repositorio y ejecutar `npm run db:seed` desde la raíz. No hace falta migración si no cambió el schema. El seed actualiza el catálogo sin borrar usuarios ni datos personales.
 - `db:migrate`: crear una nueva migración tras modificar el schema. Revisar el SQL y conservar CHECK/FK personalizados cuando SQLite reconstruya tablas; ejecutar las pruebas antes de usarla sobre datos existentes.
@@ -49,6 +50,7 @@ Base `/api`. Recursos privados: header `Authorization: Bearer TOKEN`. Cada usuar
 | `GET /bodegas`, `/bodegas/:id` | Catálogo/detalle; lista paginada `{items,total,pagina,limite}` |
 | `GET /catalogo/filtros`, `/cepas`, `/tipos-experiencia` | Opciones derivadas del catálogo |
 | `GET /vinos/:id`, `/vinos/codigo/:codigo` | Ficha/escaneo por código exacto textual |
+| `GET /imagenes/bodegas/:archivo`, `/imagenes/vinos/:archivo` | Fotos del catálogo; 404 `Imagen inexistente.` si el archivo no está |
 | `POST /auth/registro`, `/auth/login`, `/auth/logout` | Registro, sesión y revocación |
 | `GET /auth/disponibilidad?username=...&email=...` | Comprueba disponibilidad antes de registrar o editar; acepta uno o ambos datos |
 | `GET/PATCH/DELETE /yo` | Cuenta propia y baja con datos privados |
