@@ -69,7 +69,6 @@ model Vino {
   tipo String
   perfil String?
   imagenUrl String?
-  codigoDePrueba Boolean @default(false)
   bodega Bodega @relation(fields: [bodegaId], references: [id], onDelete: Restrict)
   cepas VinoCepa[]
   cava VinoEnCava[]

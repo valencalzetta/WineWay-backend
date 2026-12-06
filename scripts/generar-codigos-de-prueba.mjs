@@ -61,7 +61,7 @@ const html = `<!doctype html>
   </header>${secciones}
   <section>
     <h2>Vinos fuera del catálogo</h2>
-    <div class="grilla">${tarjeta({ nombre: 'Trivento Reserve Malbec · Open Food Facts', codigoBarras: '7798039590342' })}${tarjeta({ nombre: 'Salentein Reserva Malbec · SEPA', codigoBarras: '7798074865313' })}
+    <div class="grilla">${tarjeta({ nombre: 'Trivento Reserve Malbec · SEPA', codigoBarras: '7798039590342' })}${tarjeta({ nombre: 'Salentein Reserva Malbec · SEPA', codigoBarras: '7798074865313' })}
     </div>
   </section>
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>

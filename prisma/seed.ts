@@ -66,6 +66,9 @@ export async function seed(db: DB) {
         await tx.tipoExperiencia.upsert({ where: { id: tipo.id }, create: tipo, update: tipo });
       for (const cepa of datos.cepas)
         await tx.cepa.upsert({ where: { id: cepa.id }, create: cepa, update: cepa });
+      // Los códigos de barras salen solo del archivo. Se vacían antes de cargarlos para que
+      // mover un código de un vino a otro no choque con la restricción UNIQUE.
+      await tx.vino.updateMany({ data: { codigoBarras: null } });
       for (const { experiencias, vinos, ...bodega } of datos.bodegas) {
         await tx.bodega.upsert({ where: { id: bodega.id }, create: bodega, update: bodega });
         for (const { horarios, ...exp } of experiencias) {
@@ -77,7 +80,7 @@ export async function seed(db: DB) {
           });
         }
         for (const { cepas, ...vino } of vinos) {
-          const data = { ...vino, bodegaId: bodega.id, codigoDePrueba: false };
+          const data = { ...vino, bodegaId: bodega.id };
           await tx.vino.upsert({ where: { id: vino.id }, create: data, update: data });
           await tx.vinoCepa.deleteMany({ where: { vinoId: vino.id } });
           await tx.vinoCepa.createMany({

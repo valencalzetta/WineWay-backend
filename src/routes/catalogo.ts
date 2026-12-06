@@ -1,9 +1,9 @@
-import { Router } from 'express';
+import { Router, type RequestHandler } from 'express';
 import { z } from 'zod';
 import type { DB } from '../prisma.js';
 import type { Prisma } from '../../generated/prisma/client.js';
-import { encontrado, id } from '../utils/http.js';
-import { buscarVinoExterno, variantesCodigo } from '../utils/codigos-vino.js';
+import { encontrado, ErrorHTTP, id } from '../utils/http.js';
+import { buscarVinoExterno, esGtin, variantesCodigo } from '../utils/codigos-vino.js';
 import { exigirSesion } from './auth.js';
 export const incluirBodega = {
   experiencias: { include: { tipo: true, horarios: true } },
@@ -204,11 +204,7 @@ export function rutasCatalogo(db: DB) {
       ),
     ),
   );
-  r.get('/vinos/codigo/:codigo', async (req, res) => {
-    const codigo = id.parse(req.params.codigo);
-    res.json(encontrado(await vinoPorCodigo(variantesCodigo(codigo))));
-  });
-  r.get('/vinos/escaneo/:codigo', exigirSesion(db, { opcional: true }), async (req, res) => {
+  const escanear: RequestHandler = async (req, res) => {
     res.set('Cache-Control', 'private, no-store');
     const codigo = id.parse(req.params.codigo);
     const variantes = variantesCodigo(codigo);
@@ -227,8 +223,13 @@ export function rutasCatalogo(db: DB) {
         return;
       }
     }
+    if (!esGtin(codigo))
+      throw new ErrorHTTP(400, 'CODIGO_NO_ADMITIDO', 'Usá el código de barras del producto.');
+    // Las fuentes externas son solo un respaldo: sus datos completan el formulario de la cava
+    // y nunca se escriben en el catálogo compartido.
     res.json(encontrado(await buscarVinoExterno(codigo)));
-  });
+  };
+  r.get('/vinos/escaneo/:codigo', exigirSesion(db, { opcional: true }), escanear);
   r.get('/vinos/:id', async (req, res) =>
     res.json(
       encontrado(

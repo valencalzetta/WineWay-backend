@@ -111,17 +111,19 @@ async function guardarConUnicidad<T>(
 //Si algo falla, responde 401.
 export function exigirSesion(db: DB, { opcional = false } = {}): RequestHandler {
   return async (req, _res, next) => {
-    if (opcional && req.headers.authorization === undefined) {
-      next();
-      return;
-    }
     //Authorization: Bearer <64 caracteres hexadecimales>
     const token = req.headers.authorization?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
-    if (!token) throw new ErrorHTTP(401, 'SESION_INVALIDA', 'Iniciá sesión para continuar.');
-    const sesion = await db.sesion.findUnique({ where: { tokenHash: hashToken(token) } });
-    if (!sesion || sesion.venceEn <= new Date())
-      throw new ErrorHTTP(401, 'SESION_INVALIDA', 'La sesión venció o fue revocada.');
-    req.usuarioId = sesion.usuarioId;
+    const sesion = token
+      ? await db.sesion.findUnique({ where: { tokenHash: hashToken(token) } })
+      : null;
+    if (sesion && sesion.venceEn > new Date()) req.usuarioId = sesion.usuarioId;
+    // Con sesión opcional (el escaneo), una sesión ausente, vencida o inválida sigue como visitante.
+    else if (!opcional)
+      throw new ErrorHTTP(
+        401,
+        'SESION_INVALIDA',
+        token ? 'La sesión venció o fue revocada.' : 'Iniciá sesión para continuar.',
+      );
     next();
   };
 }

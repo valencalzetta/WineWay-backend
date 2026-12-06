@@ -208,7 +208,7 @@
           "nombre": "Catena Zapata Malbec Argentino",
           "descripcion": "Vino del catálogo de demostración de Catena Zapata.",
           "precioCentavos": 2500000,
-          "codigoBarras": null,
+          "codigoBarras": "7794450941145",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -528,7 +528,7 @@
           "nombre": "Concreto Malbec",
           "descripcion": "Vino del catálogo de demostración de Familia Zuccardi.",
           "precioCentavos": 2500000,
-          "codigoBarras": null,
+          "codigoBarras": "7791728250398",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -725,7 +725,7 @@
           "nombre": "Salentein Single Vineyard",
           "descripcion": "Vino del catálogo de demostración de Bodega Salentein.",
           "precioCentavos": 2500000,
-          "codigoBarras": null,
+          "codigoBarras": "7798074863661",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -773,7 +773,7 @@
           "nombre": "Salentein Reserve Sauvignon Blanc",
           "descripcion": "Blanco de Bodega Salentein. Sauvignon Blanc.",
           "precioCentavos": 1150000,
-          "codigoBarras": null,
+          "codigoBarras": "7798074865450",
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -919,7 +919,7 @@
           "nombre": "Chandon Cuvée Reserve Blanc de Noirs",
           "descripcion": "Espumante de Chandon Argentina. Pinot Noir.",
           "precioCentavos": 1650000,
-          "codigoBarras": null,
+          "codigoBarras": "7790975198736",
           "tipo": "Espumante",
           "perfil": "Burbujeante",
           "cepas": [
@@ -1246,7 +1246,7 @@
           "nombre": "Alfa Crux Malbec",
           "descripcion": "Tinto de Alfa Crux (ex O. Fournier). Malbec.",
           "precioCentavos": 4800000,
-          "codigoBarras": null,
+          "codigoBarras": "7798098891169",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -1724,7 +1724,7 @@
           "nombre": "DiamAndes de Uco Viognier",
           "descripcion": "Blanco de Bodega DiamAndes. Viognier.",
           "precioCentavos": 1950000,
-          "codigoBarras": null,
+          "codigoBarras": "7798141180400",
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -1740,7 +1740,7 @@
           "nombre": "Perlita Malbec – Syrah",
           "descripcion": "Tinto de Bodega DiamAndes. Malbec, Syrah.",
           "precioCentavos": 1100000,
-          "codigoBarras": null,
+          "codigoBarras": "7798141180349",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -2085,7 +2085,7 @@
           "nombre": "Luigi Bosca De Sangre Malbec DOC",
           "descripcion": "Tinto de Bodega Luigi Bosca. Malbec.",
           "precioCentavos": 2600000,
-          "codigoBarras": null,
+          "codigoBarras": "7791203000142",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -2101,7 +2101,7 @@
           "nombre": "Luigi Bosca Gala 1",
           "descripcion": "Tinto de Bodega Luigi Bosca. Malbec, Petit Verdot, Tannat.",
           "precioCentavos": 3200000,
-          "codigoBarras": null,
+          "codigoBarras": "7791203001156",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -2306,7 +2306,7 @@
           "nombre": "Gernot Langes",
           "descripcion": "Tinto de Bodega Norton. Corte de varias cepas.",
           "precioCentavos": 11500000,
-          "codigoBarras": null,
+          "codigoBarras": "7792319698636",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -2968,7 +2968,7 @@
           "nombre": "Iscay Syrah – Viognier",
           "descripcion": "Tinto de Bodega Trapiche. Syrah, Viognier.",
           "precioCentavos": 6800000,
-          "codigoBarras": null,
+          "codigoBarras": "7790240094121",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -2988,7 +2988,7 @@
           "nombre": "Trapiche Terroir Series Malbec",
           "descripcion": "Tinto de Bodega Trapiche. Malbec.",
           "precioCentavos": 4500000,
-          "codigoBarras": null,
+          "codigoBarras": "7790240091625",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3124,7 +3124,7 @@
           "nombre": "Vistalba Corte A",
           "descripcion": "Tinto de Bodega Vistalba. Malbec, Bonarda, Cabernet Sauvignon.",
           "precioCentavos": 3800000,
-          "codigoBarras": null,
+          "codigoBarras": "7798121940017",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3148,7 +3148,7 @@
           "nombre": "Vistalba Corte B",
           "descripcion": "Tinto de Bodega Vistalba. Malbec, Cabernet Sauvignon, Bonarda.",
           "precioCentavos": 2100000,
-          "codigoBarras": null,
+          "codigoBarras": "7798121940055",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3317,7 +3317,7 @@
           "nombre": "Montchenot 15 Años",
           "descripcion": "Tinto de Bodegas López. Corte de varias cepas.",
           "precioCentavos": 4800000,
-          "codigoBarras": null,
+          "codigoBarras": "7790336034314",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3493,7 +3493,7 @@
           "nombre": "Gran Enemigo Gualtallary",
           "descripcion": "Tinto de Casa Vigil. Cabernet Franc.",
           "precioCentavos": 6400000,
-          "codigoBarras": null,
+          "codigoBarras": "7794450004215",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3509,7 +3509,7 @@
           "nombre": "El Enemigo Chardonnay",
           "descripcion": "Blanco de Casa Vigil. Chardonnay.",
           "precioCentavos": 2600000,
-          "codigoBarras": null,
+          "codigoBarras": "7794450003096",
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -3525,7 +3525,7 @@
           "nombre": "El Enemigo Malbec",
           "descripcion": "Tinto de Casa Vigil. Malbec.",
           "precioCentavos": 2400000,
-          "codigoBarras": null,
+          "codigoBarras": "7794450000972",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3670,7 +3670,7 @@
           "nombre": "Santa Julia Magna",
           "descripcion": "Tinto de Bodega Santa Julia. Corte de varias cepas.",
           "precioCentavos": 1250000,
-          "codigoBarras": null,
+          "codigoBarras": "7791728002409",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3793,7 +3793,7 @@
           "nombre": "Apartado Gran Malbec",
           "descripcion": "Tinto de Rutini Wines. Malbec.",
           "precioCentavos": 5500000,
-          "codigoBarras": null,
+          "codigoBarras": "7790577000338",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3809,7 +3809,7 @@
           "nombre": "Rutini Colección Cabernet Franc",
           "descripcion": "Tinto de Rutini Wines. Cabernet Franc.",
           "precioCentavos": 2400000,
-          "codigoBarras": null,
+          "codigoBarras": "7790577008075",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3825,7 +3825,7 @@
           "nombre": "Rutini Antología",
           "descripcion": "Tinto de Rutini Wines. Corte de varias cepas.",
           "precioCentavos": 8500000,
-          "codigoBarras": null,
+          "codigoBarras": "7790577009003",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3971,7 +3971,7 @@
           "nombre": "Lindaflor Malbec",
           "descripcion": "Tinto de Bodega Monteviejo (Clos de los Siete). Malbec.",
           "precioCentavos": 5800000,
-          "codigoBarras": null,
+          "codigoBarras": "7798104280291",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -3987,7 +3987,7 @@
           "nombre": "Clos de los Siete",
           "descripcion": "Tinto de Bodega Monteviejo (Clos de los Siete). Malbec y otras cepas.",
           "precioCentavos": 1650000,
-          "codigoBarras": null,
+          "codigoBarras": "7798104410414",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -4168,7 +4168,7 @@
           "nombre": "Terrazas de los Andes Grand Cabernet Sauvignon",
           "descripcion": "Tinto de Terrazas de los Andes. Cabernet Sauvignon.",
           "precioCentavos": 3400000,
-          "codigoBarras": null,
+          "codigoBarras": "7790975200149",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -4184,7 +4184,7 @@
           "nombre": "Terrazas de los Andes Reserva Torrontés",
           "descripcion": "Blanco de Terrazas de los Andes. Torrontés.",
           "precioCentavos": 1150000,
-          "codigoBarras": null,
+          "codigoBarras": "7790975191331",
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
@@ -4348,7 +4348,7 @@
           "nombre": "Emilia Malbec – Bonarda",
           "descripcion": "Tinto de Nieto Senetiner. Malbec, Bonarda.",
           "precioCentavos": 750000,
-          "codigoBarras": null,
+          "codigoBarras": "7793440000329",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -6064,7 +6064,7 @@
           "nombre": "La Flor Malbec",
           "descripcion": "Malbec de la línea La Flor de Pulenta Wines.",
           "precioCentavos": 2500000,
-          "codigoBarras": null,
+          "codigoBarras": "7798108253512",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -6080,7 +6080,7 @@
           "nombre": "La Flor Cabernet Sauvignon",
           "descripcion": "Cabernet Sauvignon de la línea La Flor de Pulenta Wines.",
           "precioCentavos": 2500000,
-          "codigoBarras": null,
+          "codigoBarras": "7798108253529",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -6096,7 +6096,7 @@
           "nombre": "La Flor Blend",
           "descripcion": "Vino de corte de la línea La Flor de Pulenta Wines.",
           "precioCentavos": 2500000,
-          "codigoBarras": null,
+          "codigoBarras": "7798108253154",
           "tipo": "Tinto",
           "perfil": "Intenso",
           "cepas": [
@@ -6112,7 +6112,7 @@
           "nombre": "La Flor Sauvignon Blanc",
           "descripcion": "Sauvignon Blanc de la línea La Flor de Pulenta Wines.",
           "precioCentavos": 2500000,
-          "codigoBarras": null,
+          "codigoBarras": "7798108253574",
           "tipo": "Blanco",
           "perfil": "Fresco",
           "cepas": [
