@@ -3,6 +3,7 @@ import cors from 'cors';
 import { ZodError } from 'zod';
 import type { DB } from './prisma.js';
 import { ErrorHTTP } from './utils/http.js';
+import { CARPETA_IMAGENES, RUTA_IMAGENES, urlsDeImagenes } from './utils/imagenes.js';
 import { rutasAuth } from './routes/auth.js';
 import { rutasCatalogo } from './routes/catalogo.js';
 import { rutasPersonales } from './routes/personales.js';
@@ -27,6 +28,14 @@ export function crearApp(db: DB) {
   );
   app.use(express.json({ limit: '100kb' })); //Middleware, Agarra el JSON que se recibe por HTTP y lo convierte en req.body
   app.get('/api/health', (_req, res) => res.json({ ok: true }));
+  //las imagenes son archivos estaticos: express.static las busca en public/imagenes y si no estan cae al 404 de abajo
+  app.use(
+    RUTA_IMAGENES,
+    express.static(CARPETA_IMAGENES, { maxAge: '7d' }),
+    (_req, res) =>
+      res.status(404).json({ error: { codigo: 'NO_ENCONTRADO', mensaje: 'Imagen inexistente.' } }),
+  );
+  app.use('/api', urlsDeImagenes);
   app.use('/api', rutasAuth(db), rutasCatalogo(db), rutasPersonales(db));
   app.use('/api/rutas', rutasItinerarios(db)); //Enruta a rutas.ts
   app.use('/api', rutasCalendarios(db));

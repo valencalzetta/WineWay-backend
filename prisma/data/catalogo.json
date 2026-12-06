@@ -115,7 +115,7 @@
         "Arquitectura"
       ],
       "fotos": [
-        "https://winebow-files.s3.amazonaws.com/public/styles/slideshow_new/public/2019-09/P0010270_BodegaCatenaZapata.jpg?VersionId=aorLRVsYysInOXgxgoOacKX2Pmr6IOXu&itok=OruSo1io"
+        "/api/imagenes/bodegas/catena-zapata.jpg"
       ],
       "ratingDemostracion": 4.9,
       "recomendada": true,
@@ -217,7 +217,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://catenazapata.com/wp-content/uploads/2025/03/Catena-Zapata-Malbec-Argentino.jpg"
+          "imagenUrl": "/api/imagenes/vinos/catena-malbec-argentino.jpg"
         },
         {
           "id": "catena-zapata-adrianna-vineyard-river-stones",
@@ -233,7 +233,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://catenazapata.com/wp-content/uploads/2025/03/Adrianna-Vineyard-River.jpg"
+          "imagenUrl": "/api/imagenes/vinos/catena-zapata-adrianna-vineyard-river-stones.jpg"
         },
         {
           "id": "catena-zapata-white-bones",
@@ -249,7 +249,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://catenazapata.com/wp-content/uploads/2025/03/Adrianna-Vineyard-White-Bones.jpg"
+          "imagenUrl": "/api/imagenes/vinos/catena-zapata-white-bones.jpg"
         },
         {
           "id": "catena-zapata-estiba-reservada",
@@ -265,7 +265,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://catenazapata.com/wp-content/uploads/2025/03/Catena-Zapata-Estiba-Reservada.jpg"
+          "imagenUrl": "/api/imagenes/vinos/catena-zapata-estiba-reservada.jpg"
         }
       ]
     },
@@ -285,7 +285,7 @@
         "Arquitectura"
       ],
       "fotos": [
-        "https://cloudfront-us-east-1.images.arcpublishing.com/elcronista/EJML4CZORZECXIZC3II57FBF3M.jpg"
+        "/api/imagenes/bodegas/zuccardi.jpg"
       ],
       "ratingDemostracion": 4.9,
       "recomendada": true,
@@ -537,7 +537,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://zuccardiwines.com/wp-content/uploads/2024/03/4.viticultor-concreto-754x1024.png"
+          "imagenUrl": "/api/imagenes/vinos/zuccardi-concreto.jpg"
         },
         {
           "id": "zuccardi-piedra-infinita",
@@ -553,7 +553,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://zuccardiwines.com/wp-content/uploads/2024/03/4.finca-piedra-infinita-1.jpg"
+          "imagenUrl": "/api/imagenes/vinos/zuccardi-piedra-infinita.jpg"
         },
         {
           "id": "zuccardi-aluvional-gualtallary",
@@ -569,7 +569,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://zuccardiwines.com/wp-content/uploads/2024/03/5.-aluvional-gualtallary.jpg"
+          "imagenUrl": "/api/imagenes/vinos/zuccardi-aluvional-gualtallary.jpg"
         },
         {
           "id": "zuccardi-fosil",
@@ -585,7 +585,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://zuccardiwines.com/wp-content/uploads/2024/03/1.fosil_.png"
+          "imagenUrl": "/api/imagenes/vinos/zuccardi-fosil.jpg"
         },
         {
           "id": "zuccardi-serie-a-malbec",
@@ -600,7 +600,8 @@
               "cepaId": "malbec",
               "porcentaje": null
             }
-          ]
+          ],
+          "imagenUrl": "/api/imagenes/vinos/zuccardi-serie-a-malbec.jpg"
         }
       ]
     },
@@ -620,7 +621,7 @@
         "Arquitectura"
       ],
       "fotos": [
-        "https://www.tangol.com/Fotos/Tours/cata-de-vinos-en-bodega-salentein_12038_202306051147170.JPG"
+        "/api/imagenes/bodegas/salentein.jpg"
       ],
       "ratingDemostracion": 4.8,
       "recomendada": true,
@@ -734,7 +735,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.bodegasalentein.com/imagenes/vinos/2023-09/SV_El_Tomillo.png"
+          "imagenUrl": "/api/imagenes/vinos/salentein-single-vineyard.jpg"
         },
         {
           "id": "salentein-numina",
@@ -750,7 +751,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.bodegasalentein.com/imagenes/vinos/2023-09/Numina_Gran_Corte.png"
+          "imagenUrl": "/api/imagenes/vinos/salentein-numina.jpg"
         },
         {
           "id": "salentein-primus-malbec",
@@ -766,7 +767,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.bodegasalentein.com/imagenes/vinos/2023-09/2019_ESP_primus_Malbec.png"
+          "imagenUrl": "/api/imagenes/vinos/salentein-primus-malbec.jpg"
         },
         {
           "id": "salentein-reserve-sauvignon-blanc",
@@ -782,7 +783,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.bodegasalentein.com/imagenes/vinos/2023-09/Reserva_Sauvignon__Blanc.png"
+          "imagenUrl": "/api/imagenes/vinos/salentein-reserve-sauvignon-blanc.jpg"
         }
       ]
     },
@@ -802,7 +803,7 @@
         "Arquitectura"
       ],
       "fotos": [
-        "https://midias.agazeta.com.br/2023/09/21/816x461/vinicola-chandon-argentina-em-mendoza-1871031.jpg"
+        "/api/imagenes/bodegas/chandon.jpg"
       ],
       "ratingDemostracion": 4.6,
       "recomendada": false,
@@ -928,7 +929,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.chandon.com.ar/wp-content/uploads/2022/08/Blanc-De-Noir-vertical-768x682.png"
+          "imagenUrl": "/api/imagenes/vinos/chandon-cuvee-reserve-blanc-de-noirs.jpg"
         },
         {
           "id": "chandon-extra-brut",
@@ -948,7 +949,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.chandon.com.ar/wp-content/uploads/2021/03/extrabrut-768x683.png"
+          "imagenUrl": "/api/imagenes/vinos/chandon-extra-brut.jpg"
         },
         {
           "id": "chandon-delice",
@@ -968,7 +969,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.chandon.com.ar/wp-content/uploads/2023/08/delice-chandon-768x683.png"
+          "imagenUrl": "/api/imagenes/vinos/chandon-delice.jpg"
         }
       ]
     },
@@ -988,7 +989,7 @@
         "Arquitectura"
       ],
       "fotos": [
-        "https://files-p.pxsol.com/6107/company/library/user/2304672929087049b8bd21236e916f1547936011283.jpg"
+        "/api/imagenes/bodegas/andeluna.jpg"
       ],
       "ratingDemostracion": 4.7,
       "recomendada": false,
@@ -1102,7 +1103,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://tienda.andeluna.com.ar/wp-content/uploads/2024/03/Pasionado-CC-1.png"
+          "imagenUrl": "/api/imagenes/vinos/andeluna-pasionado-cuatro-cepas.jpg"
         },
         {
           "id": "andeluna-altitud-merlot",
@@ -1118,7 +1119,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://tienda.andeluna.com.ar/wp-content/uploads/2020/09/Altitud-MR-683x1024.png"
+          "imagenUrl": "/api/imagenes/vinos/andeluna-altitud-merlot.jpg"
         },
         {
           "id": "andeluna-enologos-cabernet-franc",
@@ -1133,7 +1134,8 @@
               "cepaId": "cabernet-franc",
               "porcentaje": null
             }
-          ]
+          ],
+          "imagenUrl": null
         }
       ]
     },
@@ -1153,7 +1155,7 @@
         "Arquitectura"
       ],
       "fotos": [
-        "https://cdn.sanity.io/images/cpvxwd28/production/e3abfdc9364934ee7d54c5c66b25e80af63d8b9a-1600x1035.jpg"
+        "/api/imagenes/bodegas/alfa-crux.jpg"
       ],
       "ratingDemostracion": 4.7,
       "recomendada": false,
@@ -1254,7 +1256,8 @@
               "cepaId": "malbec",
               "porcentaje": null
             }
-          ]
+          ],
+          "imagenUrl": "/api/imagenes/vinos/alfa-crux-malbec.jpg"
         },
         {
           "id": "alfa-crux-crux-beta-tempranillo",
@@ -1269,7 +1272,8 @@
               "cepaId": "tempranillo",
               "porcentaje": null
             }
-          ]
+          ],
+          "imagenUrl": null
         },
         {
           "id": "alfa-crux-crux-sauvignon-blanc",
@@ -1284,7 +1288,8 @@
               "cepaId": "sauvignon-blanc",
               "porcentaje": null
             }
-          ]
+          ],
+          "imagenUrl": "/api/imagenes/vinos/alfa-crux-crux-sauvignon-blanc.jpg"
         }
       ]
     },
@@ -1301,7 +1306,7 @@
       "tipo": "Boutique",
       "caracteristicas": [],
       "fotos": [
-        "https://www.achaval-ferrer.com/assets/video-portada-12f7c27a.jpeg"
+        "/api/imagenes/bodegas/achaval-ferrer.jpg"
       ],
       "ratingDemostracion": 4.7,
       "recomendada": false,
@@ -1375,7 +1380,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.achaval-ferrer.com/assets/FincaAltamira_2021-03f6ed0b.webp"
+          "imagenUrl": "/api/imagenes/vinos/achaval-ferrer-finca-altamira.jpg"
         },
         {
           "id": "achaval-ferrer-quimera",
@@ -1391,7 +1396,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.achaval-ferrer.com/assets/bottle_quimeratinto-d34e05e6.png"
+          "imagenUrl": "/api/imagenes/vinos/achaval-ferrer-quimera.jpg"
         },
         {
           "id": "achaval-ferrer-finca-bella-vista",
@@ -1407,7 +1412,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.achaval-ferrer.com/assets/Finca_Bella_Vista-2022_bottle-18c57a2e.png"
+          "imagenUrl": "/api/imagenes/vinos/achaval-ferrer-finca-bella-vista.jpg"
         }
       ]
     },
@@ -1427,7 +1432,7 @@
         "Paisajes"
       ],
       "fotos": [
-        "https://www.casarena.com/images/home/hero-home.jpg"
+        "/api/imagenes/bodegas/casarena.jpg"
       ],
       "ratingDemostracion": 4.6,
       "recomendada": false,
@@ -1553,7 +1558,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.casarena.com/images/vino/single/Single-Owen-Cabernet-Sauvignon.png"
+          "imagenUrl": "/api/imagenes/vinos/casarena-owen-s-vineyard-cabernet-sauvignon.jpg"
         },
         {
           "id": "casarena-jamilla-s-vineyard-malbec",
@@ -1569,7 +1574,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.casarena.com/images/vino/single/Single-Jamilla-Malbec.png"
+          "imagenUrl": "/api/imagenes/vinos/casarena-jamilla-s-vineyard-malbec.jpg"
         },
         {
           "id": "casarena-505-syrah",
@@ -1584,7 +1589,8 @@
               "cepaId": "syrah",
               "porcentaje": null
             }
-          ]
+          ],
+          "imagenUrl": null
         }
       ]
     },
@@ -1603,7 +1609,7 @@
         "Arquitectura"
       ],
       "fotos": [
-        "https://www.diamandes.com/wp-content/uploads/2022/12/bodega-diamandes.jpg"
+        "/api/imagenes/bodegas/diamandes.jpg"
       ],
       "ratingDemostracion": 4.5,
       "recomendada": false,
@@ -1717,7 +1723,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.diamandes.com/wp-content/uploads/2025/01/diamandes-grande-reserve-malbec-cabernet-2019-368x1024.png"
+          "imagenUrl": "/api/imagenes/vinos/diamandes-de-uco-gran-reserva.jpg"
         },
         {
           "id": "diamandes-de-uco-viognier",
@@ -1733,7 +1739,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.diamandes.com/wp-content/uploads/2025/06/diamandes-de-uco-viognier-2022-427x1024.png"
+          "imagenUrl": "/api/imagenes/vinos/diamandes-de-uco-viognier.jpg"
         },
         {
           "id": "diamandes-perlita-malbec-syrah",
@@ -1753,7 +1759,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.diamandes.com/wp-content/uploads/2022/11/perlita-malbec-syrah-2020-371x1024.png"
+          "imagenUrl": "/api/imagenes/vinos/diamandes-perlita-malbec-syrah.jpg"
         }
       ]
     },
@@ -1772,7 +1778,7 @@
         "Paisajes"
       ],
       "fotos": [
-        "https://bodegalaazul.com/wp-content/uploads/2024/07/0011_bodega-03-1024x684.jpg"
+        "/api/imagenes/bodegas/la-azul.jpg"
       ],
       "ratingDemostracion": 4.7,
       "recomendada": false,
@@ -1902,7 +1908,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://bodegalaazul.com/wp-content/uploads/2026/08/azul-granreserva-destacado.png"
+          "imagenUrl": "/api/imagenes/vinos/la-azul-gran-reserva.jpg"
         },
         {
           "id": "la-azul-reserva-cabernet-franc",
@@ -1918,7 +1924,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://bodegalaazul.com/wp-content/uploads/2016/03/azul-reserva-destacado.png"
+          "imagenUrl": "/api/imagenes/vinos/la-azul-reserva-cabernet-franc.jpg"
         },
         {
           "id": "la-azul-sauvignon-blanc",
@@ -1934,7 +1940,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://bodegalaazul.com/wp-content/uploads/2026/08/azul-sauvignon-blanc-destacado.png"
+          "imagenUrl": "/api/imagenes/vinos/la-azul-sauvignon-blanc.jpg"
         }
       ]
     },
@@ -1953,7 +1959,7 @@
         "Arquitectura"
       ],
       "fotos": [
-        "https://upload.wikimedia.org/wikipedia/commons/d/d8/Bodega_Luigi_Bosca.jpg"
+        "/api/imagenes/bodegas/luigi-bosca.jpg"
       ],
       "ratingDemostracion": 4.6,
       "recomendada": true,
@@ -2078,7 +2084,8 @@
               "cepaId": "blend",
               "porcentaje": null
             }
-          ]
+          ],
+          "imagenUrl": "/api/imagenes/vinos/luigi-bosca-los-nobles-field-blend.jpg"
         },
         {
           "id": "luigi-bosca-de-sangre-malbec-doc",
@@ -2094,7 +2101,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://luigiboscaar.vteximg.com.br/arquivos/ids/157867-600-600/DS_MalbecDOC-1200x1200--1-.png"
+          "imagenUrl": "/api/imagenes/vinos/luigi-bosca-de-sangre-malbec-doc.jpg"
         },
         {
           "id": "luigi-bosca-gala-1",
@@ -2118,7 +2125,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://luigiboscaar.vteximg.com.br/arquivos/ids/155469-600-600/LB_Gala1.png"
+          "imagenUrl": "/api/imagenes/vinos/luigi-bosca-gala-1.jpg"
         }
       ]
     },
@@ -2137,7 +2144,7 @@
         "Paisajes"
       ],
       "fotos": [
-        "https://www.norton.com.ar/wp-content/uploads/2023/01/home0002.jpg"
+        "/api/imagenes/bodegas/norton.jpg"
       ],
       "ratingDemostracion": 4.5,
       "recomendada": false,
@@ -2315,7 +2322,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.norton.com.ar/wp-content/uploads/2025/01/Gernot2021_2048x2048_crop_center@2x-1.jpg"
+          "imagenUrl": "/api/imagenes/vinos/norton-gernot-langes.jpg"
         },
         {
           "id": "norton-lote-malbec",
@@ -2330,7 +2337,8 @@
               "cepaId": "malbec",
               "porcentaje": null
             }
-          ]
+          ],
+          "imagenUrl": "/api/imagenes/vinos/norton-lote-malbec.jpg"
         },
         {
           "id": "norton-elegido-chardonnay",
@@ -2346,7 +2354,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://carrefourar.vteximg.com.br/arquivos/ids/272439-500-500/7792319003188_01.jpg"
+          "imagenUrl": "/api/imagenes/vinos/norton-elegido-chardonnay.jpg"
         }
       ]
     },
@@ -2365,7 +2373,7 @@
         "Paisajes"
       ],
       "fotos": [
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/ALTURA_Argentina_Wine_Tourism_-_Bodega_Ruca_Malen_-_panoramio.jpg/1280px-ALTURA_Argentina_Wine_Tourism_-_Bodega_Ruca_Malen_-_panoramio.jpg"
+        "/api/imagenes/bodegas/ruca-malen.jpg"
       ],
       "ratingDemostracion": 4.6,
       "recomendada": false,
@@ -2466,7 +2474,8 @@
               "cepaId": "malbec",
               "porcentaje": null
             }
-          ]
+          ],
+          "imagenUrl": "/api/imagenes/vinos/ruca-malen-capitulos-malbec.jpg"
         },
         {
           "id": "ruca-malen-infinitos-cabernet-franc",
@@ -2481,7 +2490,8 @@
               "cepaId": "cabernet-franc",
               "porcentaje": null
             }
-          ]
+          ],
+          "imagenUrl": null
         }
       ]
     },
@@ -2501,7 +2511,7 @@
         "Paisajes"
       ],
       "fotos": [
-        "https://www.bodegaseptima.com/wp-content/uploads/2023/09/Foto-portada-edited-1.jpg"
+        "/api/imagenes/bodegas/septima.jpg"
       ],
       "ratingDemostracion": 4.5,
       "recomendada": false,
@@ -2678,7 +2688,8 @@
               "cepaId": "malbec",
               "porcentaje": null
             }
-          ]
+          ],
+          "imagenUrl": "/api/imagenes/vinos/septima-septimo-dia-malbec.jpg"
         },
         {
           "id": "septima-obra-cabernet-sauvignon",
@@ -2694,7 +2705,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.bodegaseptima.com/wp-content/uploads/2019/09/Septima-Obra-Cabernet-Sauvignon-Recortada-Baja-490x1024.png"
+          "imagenUrl": "/api/imagenes/vinos/septima-obra-cabernet-sauvignon.jpg"
         },
         {
           "id": "septima-maria-codorniu",
@@ -2714,7 +2725,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.bodegaseptima.com/wp-content/uploads/2019/02/Mar%C3%ADa-Codorn%C3%ADu-Metodo-Tradicional-330x1024.png"
+          "imagenUrl": "/api/imagenes/vinos/septima-maria-codorniu.jpg"
         }
       ]
     },
@@ -2733,7 +2744,7 @@
         "Arquitectura"
       ],
       "fotos": [
-        "https://bodegasinfin.com/wp-content/uploads/2020/06/DSC_4429-Editar.jpg"
+        "/api/imagenes/bodegas/sinfin.jpg"
       ],
       "ratingDemostracion": 4.4,
       "recomendada": false,
@@ -2801,7 +2812,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.bodegasinfin.com/wp-content/uploads/2019/07/RED-BLEND.png"
+          "imagenUrl": "/api/imagenes/vinos/sinfin-el-interminable.jpg"
         },
         {
           "id": "sinfin-guarda-cabernet-franc",
@@ -2817,7 +2828,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.bodegasinfin.com/wp-content/uploads/2020/07/Guarda_CabernetFranc-576x1024.png"
+          "imagenUrl": "/api/imagenes/vinos/sinfin-guarda-cabernet-franc.jpg"
         },
         {
           "id": "sinfin-fugaz-white-blend",
@@ -2832,7 +2843,8 @@
               "cepaId": "blend",
               "porcentaje": null
             }
-          ]
+          ],
+          "imagenUrl": null
         }
       ]
     },
@@ -2851,7 +2863,7 @@
         "Arquitectura"
       ],
       "fotos": [
-        "https://www.trapiche.com.ar/img/poster-video-home.jpg"
+        "/api/imagenes/bodegas/trapiche.jpg"
       ],
       "ratingDemostracion": 4.6,
       "recomendada": true,
@@ -2981,7 +2993,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://trapiche.com.ar/comin/wp-content/uploads/2017/03/Iscay-syrah-viognier.jpg"
+          "imagenUrl": "/api/imagenes/vinos/trapiche-iscay-syrah-viognier.jpg"
         },
         {
           "id": "trapiche-terroir-series-malbec",
@@ -2996,7 +3008,8 @@
               "cepaId": "malbec",
               "porcentaje": null
             }
-          ]
+          ],
+          "imagenUrl": "/api/imagenes/vinos/trapiche-terroir-series-malbec.jpg"
         },
         {
           "id": "trapiche-fond-de-cave-gran-reserva-cabernet-sauvignon",
@@ -3012,7 +3025,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://carrefourar.vteximg.com.br/arquivos/ids/184185-500-500/7790240042467_01.jpg"
+          "imagenUrl": "/api/imagenes/vinos/trapiche-fond-de-cave-gran-reserva-cabernet-sauvignon.jpg"
         }
       ]
     },
@@ -3031,7 +3044,7 @@
         "Arquitectura"
       ],
       "fotos": [
-        "https://www.bodegavistalba.com/images/bg.jpg"
+        "/api/imagenes/bodegas/vistalba.jpg"
       ],
       "ratingDemostracion": 4.5,
       "recomendada": false,
@@ -3141,7 +3154,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://bodegavistalba.com/tienda/120-large_default/vistalba-corte-a.jpg"
+          "imagenUrl": "/api/imagenes/vinos/vistalba-corte-a.jpg"
         },
         {
           "id": "vistalba-corte-b",
@@ -3165,7 +3178,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://bodegavistalba.com/tienda/576-large_default/vistalba-corte-b.jpg"
+          "imagenUrl": "/api/imagenes/vinos/vistalba-corte-b.jpg"
         },
         {
           "id": "vistalba-tomero-petit-verdot",
@@ -3181,7 +3194,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://bodegavistalba.com/tienda/556-large_default/gran-tomero-petit-verdot.jpg"
+          "imagenUrl": "/api/imagenes/vinos/vistalba-tomero-petit-verdot.jpg"
         }
       ]
     },
@@ -3200,7 +3213,7 @@
         "Arquitectura"
       ],
       "fotos": [
-        "https://bodegaslopez.com.ar/wp-content/uploads/2019/04/resto.jpg"
+        "/api/imagenes/bodegas/lopez.jpg"
       ],
       "ratingDemostracion": 4.4,
       "recomendada": false,
@@ -3326,7 +3339,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://bodegaslopez.com.ar/wp-content/uploads/2023/02/copia-de-copia-de-montchenot-15-anos-botella.png"
+          "imagenUrl": "/api/imagenes/vinos/lopez-montchenot-15-anos.jpg"
         },
         {
           "id": "lopez-chateau-vieux",
@@ -3342,7 +3355,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://bodegaslopez.com.ar/wp-content/uploads/2019/05/cvt.jpg"
+          "imagenUrl": "/api/imagenes/vinos/lopez-chateau-vieux.jpg"
         },
         {
           "id": "lopez-rincon-de-lopez-malbec",
@@ -3357,7 +3370,8 @@
               "cepaId": "malbec",
               "porcentaje": null
             }
-          ]
+          ],
+          "imagenUrl": null
         }
       ]
     },
@@ -3376,7 +3390,7 @@
         "Arquitectura"
       ],
       "fotos": [
-        "https://www.universovigil.com/assets/img/chachingo/_chachingo.jpg"
+        "/api/imagenes/bodegas/casa-vigil.jpg"
       ],
       "ratingDemostracion": 4.8,
       "recomendada": false,
@@ -3502,7 +3516,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://enemigowines.com/wp-content/uploads/2025/08/GE_GUALTA_CF_2.png"
+          "imagenUrl": "/api/imagenes/vinos/casa-vigil-gran-enemigo-gualtallary.jpg"
         },
         {
           "id": "casa-vigil-el-enemigo-chardonnay",
@@ -3518,7 +3532,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://enemigowines.com/wp-content/uploads/2025/08/E-CHARDO.png"
+          "imagenUrl": "/api/imagenes/vinos/casa-vigil-el-enemigo-chardonnay.jpg"
         },
         {
           "id": "casa-vigil-el-enemigo-malbec",
@@ -3534,7 +3548,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://enemigowines.com/wp-content/uploads/2025/08/E_M-1.png"
+          "imagenUrl": "/api/imagenes/vinos/casa-vigil-el-enemigo-malbec.jpg"
         }
       ]
     },
@@ -3553,7 +3567,7 @@
         "Paisajes"
       ],
       "fotos": [
-        "https://santajulia.com.ar/wp-content/uploads/2024/03/turismo-cosecha.webp"
+        "/api/imagenes/bodegas/santa-julia.jpg"
       ],
       "ratingDemostracion": 4.5,
       "recomendada": false,
@@ -3679,7 +3693,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://santajulia.com.ar/wp-content/uploads/2024/01/9.png"
+          "imagenUrl": "/api/imagenes/vinos/santa-julia-magna.jpg"
         },
         {
           "id": "santa-julia-tintillo",
@@ -3699,7 +3713,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://santajulia.com.ar/wp-content/uploads/2024/01/tintillo.webp"
+          "imagenUrl": "/api/imagenes/vinos/santa-julia-tintillo.jpg"
         },
         {
           "id": "santa-julia-organico-malbec",
@@ -3715,7 +3729,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://santajulia.com.ar/wp-content/uploads/2024/01/organica_malbec.webp"
+          "imagenUrl": "/api/imagenes/vinos/santa-julia-organico-malbec.jpg"
         }
       ]
     },
@@ -3734,7 +3748,7 @@
         "Paisajes"
       ],
       "fotos": [
-        "https://rutiniwines.com/wp-content/uploads/2024/06/historia.jpg"
+        "/api/imagenes/bodegas/rutini.jpg"
       ],
       "ratingDemostracion": 4.7,
       "recomendada": false,
@@ -3802,7 +3816,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://rutiniwines.com/wp-content/uploads/2026/10/Apartado-Gran-Malbec-4-516x1024.png"
+          "imagenUrl": "/api/imagenes/vinos/rutini-apartado-gran-malbec.jpg"
         },
         {
           "id": "rutini-coleccion-cabernet-franc",
@@ -3818,7 +3832,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://rutiniwines.com/wp-content/uploads/2024/09/Rutini-Cabernet-Franc-516x1024.jpg"
+          "imagenUrl": "/api/imagenes/vinos/rutini-coleccion-cabernet-franc.jpg"
         },
         {
           "id": "rutini-antologia",
@@ -3834,7 +3848,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://rutiniwines.com/wp-content/uploads/2024/09/Antologia-XXXVIII-38-516x1024.jpg"
+          "imagenUrl": "/api/imagenes/vinos/rutini-antologia.jpg"
         }
       ]
     },
@@ -3854,7 +3868,7 @@
         "Arquitectura"
       ],
       "fotos": [
-        "https://monteviejo.com.ar/cdn/shop/files/bodega_general.jpg"
+        "/api/imagenes/bodegas/monteviejo.jpg"
       ],
       "ratingDemostracion": 4.6,
       "recomendada": false,
@@ -3980,7 +3994,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://cdn.shopify.com/s/files/1/0828/0752/1520/files/lindaflor-malbec_2017_institucional.png?v=1774572221&width=800"
+          "imagenUrl": "/api/imagenes/vinos/monteviejo-lindaflor-malbec.jpg"
         },
         {
           "id": "monteviejo-clos-de-los-siete",
@@ -4000,7 +4014,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://cdn.shopify.com/s/files/1/0650/4356/2708/files/clos-de-los-siete-202120260722180901.png?width=600"
+          "imagenUrl": "/api/imagenes/vinos/monteviejo-clos-de-los-siete.jpg"
         },
         {
           "id": "monteviejo-petite-fleur-chardonnay",
@@ -4016,7 +4030,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://cdn.shopify.com/s/files/1/0828/0752/1520/files/PETITE-FLEUR-CHARDONNAY.png?v=1774576873&width=800"
+          "imagenUrl": "/api/imagenes/vinos/monteviejo-petite-fleur-chardonnay.jpg"
         }
       ]
     },
@@ -4035,7 +4049,7 @@
         "Arquitectura"
       ],
       "fotos": [
-        "https://www.terrazasdelosandes.com/sites/default/files/styles/header_slide_d_/public/media/image/1-Slider%20Conoc%C3%A9%20nuestras%20exp.%20enotur%C3%ADsticas.JPG.webp"
+        "/api/imagenes/bodegas/terrazas.jpg"
       ],
       "ratingDemostracion": 4.6,
       "recomendada": false,
@@ -4161,7 +4175,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.terrazasdelosandes.com/sites/default/files/styles/wine_thumbnail/public/node/wine/field_bottle/TERRAZAS%20PARCEL%2012%20-%202022.png.webp?itok=EOPVSTRP"
+          "imagenUrl": "/api/imagenes/vinos/terrazas-de-los-andes-parcel-malbec.jpg"
         },
         {
           "id": "terrazas-de-los-andes-grand-cabernet-sauvignon",
@@ -4177,7 +4191,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.terrazasdelosandes.com/sites/default/files/styles/wine_thumbnail/public/node/wine/field_bottle/TERRAZAS%20DE%20LOS%20ANDES%20Grand%20Cabernet%20Sauvignon%202023.png.webp?itok=a76pm9Jv"
+          "imagenUrl": "/api/imagenes/vinos/terrazas-de-los-andes-grand-cabernet-sauvignon.jpg"
         },
         {
           "id": "terrazas-de-los-andes-reserva-torrontes",
@@ -4193,7 +4207,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://images.vivino.com/thumbs/FvjlHDDmSI2iNshC5TiCbw_pb_x600.png"
+          "imagenUrl": "/api/imagenes/vinos/terrazas-de-los-andes-reserva-torrontes.jpg"
         }
       ]
     },
@@ -4212,7 +4226,7 @@
         "Arquitectura"
       ],
       "fotos": [
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/ALTURA_Argentina_Wine_Tourism_-_Bodega_Nieto_Senetiner_-_panoramio.jpg/1280px-ALTURA_Argentina_Wine_Tourism_-_Bodega_Nieto_Senetiner_-_panoramio.jpg"
+        "/api/imagenes/bodegas/nieto-senetiner.jpg"
       ],
       "ratingDemostracion": 4.5,
       "recomendada": false,
@@ -4326,7 +4340,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.nietosenetiner.com.ar/wp-content/uploads/2019/11/DN_Barrel_Malbec_2022-scaled.png"
+          "imagenUrl": "/api/imagenes/vinos/nieto-senetiner-don-nicanor-barrel-select-malbec.jpg"
         },
         {
           "id": "nieto-senetiner-don-nicanor-villa-blanca-bonarda",
@@ -4341,7 +4355,8 @@
               "cepaId": "bonarda",
               "porcentaje": null
             }
-          ]
+          ],
+          "imagenUrl": null
         },
         {
           "id": "nieto-senetiner-emilia-malbec-bonarda",
@@ -4361,7 +4376,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://www.nietosenetiner.com.ar/wp-content/uploads/2019/11/EMILIA-Malbec-Bonarda_2020-1-346x1536.png"
+          "imagenUrl": "/api/imagenes/vinos/nieto-senetiner-emilia-malbec-bonarda.jpg"
         }
       ]
     },
@@ -4380,7 +4395,7 @@
         "Paisajes"
       ],
       "fotos": [
-        "https://fincadecero.com/wp-content/uploads/2025/12/stage_vineyard_s-30.jpg"
+        "/api/imagenes/bodegas/decero.jpg"
       ],
       "ratingDemostracion": 4.6,
       "recomendada": false,
@@ -4494,7 +4509,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://vintus.com/wp-content/uploads/2018/08/1300400NV-427x1024.png"
+          "imagenUrl": "/api/imagenes/vinos/decero-mini-ediciones-petit-verdot.jpg"
         },
         {
           "id": "decero-owl-bite-cabernet-sauvignon",
@@ -4510,7 +4525,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://vintus.com/wp-content/uploads/2022/05/01301200NV-427x1024.png"
+          "imagenUrl": "/api/imagenes/vinos/decero-owl-bite-cabernet-sauvignon.jpg"
         },
         {
           "id": "decero-remolinos-vineyard-malbec",
@@ -4526,7 +4541,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://vintus.com/wp-content/uploads/2025/08/Finca-Decero-Malbec-427x1024.png"
+          "imagenUrl": "/api/imagenes/vinos/decero-remolinos-vineyard-malbec.jpg"
         }
       ]
     },
@@ -4547,7 +4562,7 @@
         "Accesibilidad"
       ],
       "fotos": [
-        "https://anaiawines.com/wp-content/uploads/2026/01/bodega-4_w-.webp"
+        "/api/imagenes/bodegas/anaia.jpg"
       ],
       "ratingDemostracion": 5.0,
       "recomendada": false,
@@ -4901,7 +4916,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2026/01/AGRELO-TINTO-SIN-ANADA_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/anaia-tinto-de-agrelo.jpg"
         },
         {
           "id": "anaia-blanco-de-agrelo",
@@ -4921,7 +4936,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2025/12/AGRELO-BLANCO_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/anaia-blanco-de-agrelo.jpg"
         },
         {
           "id": "anaia-cabernet-franc",
@@ -4937,7 +4952,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2026/01/ANAIA-CF_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/anaia-cabernet-franc.jpg"
         },
         {
           "id": "anaia-cofermentado",
@@ -4953,7 +4968,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2026/04/anaia-cofermentado_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/anaia-cofermentado.jpg"
         },
         {
           "id": "anaia-rose",
@@ -4969,7 +4984,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2026/01/ANAIA-ROSE_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/anaia-rose.jpg"
         },
         {
           "id": "anaia-malbec",
@@ -4985,7 +5000,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2026/01/ANAIA-MALBEC_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/anaia-malbec.jpg"
         },
         {
           "id": "anaia-cabernet-sauvignon",
@@ -5001,7 +5016,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2026/01/ANAIA-CS_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/anaia-cabernet-sauvignon.jpg"
         },
         {
           "id": "anaia-sauvignon-blanc",
@@ -5017,7 +5032,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2026/01/ANAIA-SB_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/anaia-sauvignon-blanc.jpg"
         },
         {
           "id": "gran-anaia-cabernet-sauvignon",
@@ -5033,7 +5048,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2026/01/GRAN-ANAIA-CS_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/gran-anaia-cabernet-sauvignon.jpg"
         },
         {
           "id": "gran-anaia-malbec",
@@ -5049,7 +5064,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2026/03/Gran-Malbec_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/gran-anaia-malbec.jpg"
         },
         {
           "id": "gran-anaia-viognier",
@@ -5065,7 +5080,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2026/01/GRAN-ANAIA-VIOGNIER_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/gran-anaia-viognier.jpg"
         },
         {
           "id": "gran-anaia-cabernet-franc",
@@ -5081,7 +5096,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2026/01/GRAN-ANAIA-CF_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/gran-anaia-cabernet-franc.jpg"
         },
         {
           "id": "gran-anaia-rose",
@@ -5097,7 +5112,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2025/12/GRAN-ROSE_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/gran-anaia-rose.jpg"
         },
         {
           "id": "gran-anaia-rose-extra-brut",
@@ -5113,7 +5128,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2025/12/GRAN-ROSE-EXTRABRUT_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/gran-anaia-rose-extra-brut.jpg"
         },
         {
           "id": "gran-anaia-sauvignon-blanc",
@@ -5129,7 +5144,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2026/04/gran-anaia-sauvignon-blanc_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/gran-anaia-sauvignon-blanc.jpg"
         },
         {
           "id": "grand-assemblage-malbec-cabernet-sauvignon",
@@ -5149,7 +5164,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2026/01/GRAN-ASSEMBLAGE_w-1-1.webp"
+          "imagenUrl": "/api/imagenes/vinos/grand-assemblage-malbec-cabernet-sauvignon.jpg"
         },
         {
           "id": "disruptivo-malbec",
@@ -5165,7 +5180,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2025/12/DISRUPTIVO-5_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/disruptivo-malbec.jpg"
         },
         {
           "id": "disruptivo-merlot",
@@ -5181,7 +5196,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2025/12/DISRUPTIVO-4_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/disruptivo-merlot.jpg"
         },
         {
           "id": "disruptivo-syrah",
@@ -5197,7 +5212,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2025/12/DISRUPTIVO-1_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/disruptivo-syrah.jpg"
         },
         {
           "id": "disruptivo-pinot-noir",
@@ -5213,7 +5228,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2025/12/DISRUPTIVO-2_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/disruptivo-pinot-noir.jpg"
         },
         {
           "id": "disruptivo-petit-verdot",
@@ -5229,7 +5244,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2026/01/DIS-P-VERDOT_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/disruptivo-petit-verdot.jpg"
         },
         {
           "id": "oblivion-cabernet-sauvignon",
@@ -5245,7 +5260,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2026/01/OBLIVION-CS_w-1-1.webp"
+          "imagenUrl": "/api/imagenes/vinos/oblivion-cabernet-sauvignon.jpg"
         },
         {
           "id": "oblivion-blend",
@@ -5261,7 +5276,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://anaiawines.com/wp-content/uploads/2026/01/OBLIVION-BLEND_w-.webp"
+          "imagenUrl": "/api/imagenes/vinos/oblivion-blend.jpg"
         }
       ]
     },
@@ -5278,7 +5293,7 @@
       "tipo": "Prueba",
       "caracteristicas": [],
       "fotos": [
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Vineyard_in_Mendoza%2C_Argentina.jpg/1280px-Vineyard_in_Mendoza%2C_Argentina.jpg"
+        "/api/imagenes/bodegas/demo-inactiva.jpg"
       ],
       "ratingDemostracion": 4.5,
       "recomendada": false,
@@ -5303,7 +5318,7 @@
         "Vinos orgánicos"
       ],
       "fotos": [
-        "https://alpamanta.com/_next/static/media/footer_home.f81c11ff.jpg"
+        "/api/imagenes/bodegas/alpamanta.jpg"
       ],
       "ratingDemostracion": 4.7,
       "recomendada": false,
@@ -5627,7 +5642,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://alpamanta.com/images/wines/bottleshots/bottle_natal_malbec.png"
+          "imagenUrl": "/api/imagenes/vinos/alpamanta-natal-malbec.jpg"
         },
         {
           "id": "alpamanta-natal-cabernet-sauvignon",
@@ -5643,7 +5658,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://alpamanta.com/images/wines/bottleshots/bottle_natal_cabernetsauvignon.png"
+          "imagenUrl": "/api/imagenes/vinos/alpamanta-natal-cabernet-sauvignon.jpg"
         },
         {
           "id": "alpamanta-campal-malbec",
@@ -5659,7 +5674,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://alpamanta.com/images/wines/bottleshots/bottle_campal_new.png"
+          "imagenUrl": "/api/imagenes/vinos/alpamanta-campal-malbec.jpg"
         },
         {
           "id": "alpamanta-estate-malbec",
@@ -5675,7 +5690,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://alpamanta.com/images/wines/bottleshots/bottle_estate_2012.png"
+          "imagenUrl": "/api/imagenes/vinos/alpamanta-estate-malbec.jpg"
         },
         {
           "id": "alpamanta-estate-cabernet-sauvignon",
@@ -5690,7 +5705,8 @@
               "cepaId": "cabernet-sauvignon",
               "porcentaje": null
             }
-          ]
+          ],
+          "imagenUrl": "/api/imagenes/vinos/alpamanta-estate-cabernet-sauvignon.jpg"
         },
         {
           "id": "alpamanta-estate-cabernet-franc",
@@ -5706,7 +5722,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://alpamanta.com/images/wines/bottleshots/bottle_estate_cf_new.png"
+          "imagenUrl": "/api/imagenes/vinos/alpamanta-estate-cabernet-franc.jpg"
         },
         {
           "id": "alpamanta-estate-chardonnay",
@@ -5722,7 +5738,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://alpamanta.com/images/wines/bottleshots/bottle_estate_chardonnay.png"
+          "imagenUrl": "/api/imagenes/vinos/alpamanta-estate-chardonnay.jpg"
         },
         {
           "id": "alpamanta-malbec",
@@ -5738,7 +5754,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://alpamanta.com/images/wines/bottleshots/bottle_alpamanta_malbec_new.png"
+          "imagenUrl": "/api/imagenes/vinos/alpamanta-malbec.jpg"
         },
         {
           "id": "alpamanta-chardonnay",
@@ -5754,7 +5770,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://alpamanta.com/images/wines/bottleshots/bottle_alpamanta_chardonnay_new.png"
+          "imagenUrl": "/api/imagenes/vinos/alpamanta-chardonnay.jpg"
         },
         {
           "id": "alpamanta-cabernet-blend",
@@ -5774,7 +5790,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://alpamanta.com/images/wines/bottleshots/bottle_alpamanta_new.png"
+          "imagenUrl": "/api/imagenes/vinos/alpamanta-cabernet-blend.jpg"
         },
         {
           "id": "alpamanta-terroir-malbec",
@@ -5790,7 +5806,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://alpamanta.com/images/wines/bottleshots/bottle_terroir.png"
+          "imagenUrl": "/api/imagenes/vinos/alpamanta-terroir-malbec.jpg"
         },
         {
           "id": "alpamanta-breva-rose-syrah",
@@ -5806,7 +5822,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://alpamanta.com/images/wines/bottleshots/bottle_breva_rosesyrah_2020.png"
+          "imagenUrl": "/api/imagenes/vinos/alpamanta-breva-rose-syrah.jpg"
         },
         {
           "id": "alpamanta-respect-malbec",
@@ -5822,7 +5838,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://alpamanta.com/images/wines/bottleshots/bottle_respect.png"
+          "imagenUrl": "/api/imagenes/vinos/alpamanta-respect-malbec.jpg"
         }
       ]
     },
@@ -5843,7 +5859,7 @@
         "Vinos de autor"
       ],
       "fotos": [
-        "https://www.pulentaestate.com/uploads/slides/1536591913_slides.jpg"
+        "/api/imagenes/bodegas/pulenta-estate.jpg"
       ],
       "ratingDemostracion": 4.6,
       "recomendada": false,
@@ -6073,7 +6089,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://pulentaestate.com/LaFlor/img/Malbec-LaFlor-bottle.jpg"
+          "imagenUrl": "/api/imagenes/vinos/pulenta-la-flor-malbec.jpg"
         },
         {
           "id": "pulenta-la-flor-cabernet-sauvignon",
@@ -6089,7 +6105,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://pulentaestate.com/LaFlor/img/Cabernet-sauvignon-LaFlor-bottle.jpg"
+          "imagenUrl": "/api/imagenes/vinos/pulenta-la-flor-cabernet-sauvignon.jpg"
         },
         {
           "id": "pulenta-la-flor-blend",
@@ -6105,7 +6121,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://pulentaestate.com/LaFlor/img/Blend-LaFlor-bottle.jpg"
+          "imagenUrl": "/api/imagenes/vinos/pulenta-la-flor-blend.jpg"
         },
         {
           "id": "pulenta-la-flor-sauvignon-blanc",
@@ -6121,7 +6137,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://pulentaestate.com/LaFlor/img/Sauvignon-Blanc-LaFlor-bottle.jpg"
+          "imagenUrl": "/api/imagenes/vinos/pulenta-la-flor-sauvignon-blanc.jpg"
         },
         {
           "id": "pulenta-la-flor-malbec-rose",
@@ -6137,7 +6153,7 @@
               "porcentaje": null
             }
           ],
-          "imagenUrl": "https://pulentaestate.com/LaFlor/img/Malbec-Rose-LaFlor-bottle.jpg"
+          "imagenUrl": "/api/imagenes/vinos/pulenta-la-flor-malbec-rose.jpg"
         }
       ]
     }
